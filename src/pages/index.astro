@@ -1,7 +1,78 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Contact from '../components/Contact.astro';
+import { projects, countByDomain } from '../data/projects';
+import { domains, domainIcons } from '../data/domains';
+import { site } from '../data/site';
+
+/* le stage d'abord : c'est l'expérience la plus parlante pour un recruteur */
+const featured = projects
+  .map((p, i) => ({ p, i }))
+  .filter(({ p }) => p.featured)
+  .sort((a, b) => Number(b.p.context.startsWith('Stage')) - Number(a.p.context.startsWith('Stage')));
 ---
-<Layout title="Thierno Abdoulaye Sall — Ingénieur Réseaux & Télécoms">
+<Layout description={site.description}>
   <Hero />
+
+  <!-- ░ projets phares ░ -->
+  <section aria-labelledby="phares-title" class="section">
+    <div class="container-page">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <SectionHeader id="phares-title" eyebrow="Réalisations" title="Projets phares." />
+        <a href="/projets/" class="link-more reveal">Les {projects.length} projets <span aria-hidden="true">→</span></a>
+      </div>
+      <ul class="grid md:grid-cols-2 gap-6 md:gap-7 mt-12">
+        {featured.map(({ p, i }, k) => (
+          <li class="reveal" style={`transition-delay:${(k % 2) * 90}ms`}>
+            <ProjectCard project={p} index={i} compact />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ░ les quatre couches ░ -->
+  <section aria-labelledby="couches-title" class="section pt-0 md:pt-0">
+    <div class="container-page">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <SectionHeader id="couches-title" eyebrow="Expertise" title="Quatre couches, une même rigueur." />
+        <a href="/expertise/" class="link-more reveal">Toutes les compétences <span aria-hidden="true">→</span></a>
+      </div>
+
+      <!-- une pile, comme un modèle en couches : chaque ligne renvoie aux
+           projets du domaine -->
+      <ol class="stack mt-12 border-t border-plum-800">
+        {domains.map((d, i) => (
+          <li class="reveal" style={`--accent:${d.accent}; transition-delay:${i * 70}ms`}>
+            <a href={`/projets/?cat=${d.slug}`} class="layer group grid grid-cols-[auto_1fr_auto] md:grid-cols-[3.5rem_16rem_1fr_auto] items-center gap-x-5 md:gap-x-8 gap-y-2 py-6 md:py-7 px-2 md:px-4 border-b border-plum-800">
+              <span aria-hidden="true" class="w-10 h-10 rounded-full grid place-items-center" style="color:rgb(var(--accent)); border:1px solid rgb(var(--accent)/.3); background:rgb(var(--accent)/.08)">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={domainIcons[d.icon]} />
+              </span>
+              <span class="font-display font-semibold text-lg md:text-xl text-cream-100">{d.title}</span>
+              <span class="hidden md:block text-lilac-300 text-[0.95rem] truncate">{d.skills.slice(0, 4).map((s) => s.name).join(' · ')}</span>
+              <span class="font-mono text-[12px] uppercase tracking-[0.12em] whitespace-nowrap" style="color:rgb(var(--accent))">
+                {countByDomain(d.key)} <span class="hidden sm:inline">projet{countByDomain(d.key) > 1 ? 's' : ''}</span>
+                <span aria-hidden="true" class="arrow inline-block ml-1">→</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <div class="border-t border-plum-800">
+    <Contact variant="band" />
+  </div>
 </Layout>
+
+<style>
+  .layer { transition: background-color .3s ease; }
+  .layer:hover { background: linear-gradient(90deg, rgb(var(--accent) / .08), transparent 70%); }
+  .layer .arrow { transition: transform .35s cubic-bezier(.22,1,.36,1); }
+  .layer:hover .arrow { transform: translateX(4px); }
+  @media (prefers-reduced-motion: reduce) { .layer .arrow { transition: none; } }
+</style>

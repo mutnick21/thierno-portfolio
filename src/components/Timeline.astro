@@ -1,0 +1,31 @@
+---
+/* Frise verticale, dans la teinte --accent héritée du parent */
+import type { Entry } from '../data/profile';
+interface Props { items: Entry[] }
+const { items } = Astro.props;
+---
+<ol class="mt-7">
+  {items.map((p) => (
+    <li class="tl-item relative pl-8 pb-8 last:pb-0">
+      <span class="tl-dot" aria-hidden="true"></span>
+      <p class="font-medium text-cream-100 leading-snug">{p.t}</p>
+      {p.note && <p class="inline-block mt-2 bubble bubble-3">{p.note}</p>}
+      <p class="text-lilac-300 text-sm mt-1.5">{p.s}</p>
+      <p class="font-mono text-[12px] mt-1 tracking-wide" style="color:rgb(var(--accent))">{p.d}</p>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .tl-dot {
+    position: absolute; left: 0; top: .3rem;
+    width: 11px; height: 11px; border-radius: 9999px;
+    background: rgb(var(--accent) / .9);
+    box-shadow: 0 0 0 4px rgb(var(--accent) / .12);
+  }
+  .tl-item::after {
+    content: ""; position: absolute; left: 5px; top: 1.5rem; bottom: 0; width: 1px;
+    background: linear-gradient(to bottom, rgb(var(--accent) / .3), rgb(var(--accent) / .04));
+  }
+  .tl-item:last-child::after { display: none; }
+</style>

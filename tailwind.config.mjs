@@ -6,7 +6,10 @@ export default {
       colors: {
         plum:  { 950: '#160B18', 900: '#201126', 800: '#2E1934', 700: '#502D55' },
         mauve: { 500: '#935073' },
-        lilac: { 300: '#B892A6' },
+        /* texte : cream (titres) > lilac-300 (courant, 7:1) > lilac-400
+           (secondaire, 5:1). Ne pas rendre le texte plus pâle par opacité :
+           lilac-300/70 tombe à 4:1 sur plum-950, sous le seuil AA. */
+        lilac: { 300: '#B892A6', 400: '#9A7A8C' },
         peach: { 200: '#F6DBC0' },
         cream: { 100: '#F8F4E9' },
         /* un accent par domaine d'expertise — même clarté, même saturation */
@@ -18,12 +21,14 @@ export default {
         },
       },
       /* une seule famille sur tout le site — les trois jetons pointent au même
-         endroit, ce qui évite de reprendre les ~27 classes déjà en place */
+         endroit : changer d'avis tient en trois lignes */
       fontFamily: {
         display: ['"Bricolage Grotesque Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         sans:    ['"Bricolage Grotesque Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         mono:    ['"Bricolage Grotesque Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
+      maxWidth: { page: '72rem' },
+      transitionTimingFunction: { out: 'cubic-bezier(.22,1,.36,1)' },
     },
   },
   plugins: [],
