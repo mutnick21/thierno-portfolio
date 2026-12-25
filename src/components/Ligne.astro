@@ -1,0 +1,34 @@
+---
+/* Une ligne de la liste (pages Projets et Expériences) : un bouton qui ouvre
+   son panneau. L'icône passe par le slot « icone ».
+   titre : 'h2' (vrai titre) ou 'role' (div role=heading, comme la maquette
+   pour les clubs). decouvrir : ajoute la mention « Découvrir → ». */
+import Fleche from './Fleche.astro';
+
+interface Props {
+  index: number;
+  couleur: string;
+  titre: string;
+  sousTitre: string;
+  droite: string;
+  separateur?: string;
+  decouvrir?: boolean;
+  balise?: 'h2' | 'role';
+}
+const { index, couleur, titre, sousTitre, droite, separateur = ', ', decouvrir = false, balise = 'h2' } = Astro.props;
+const k = `p${index}`;
+const ouvert = index === 0;
+---
+{balise === 'h2' ? (
+  <h2 class="lh">
+    <button type="button" class="lr" style={`--c: ${couleur}`} data-on={ouvert ? '1' : '0'} aria-expanded={ouvert ? 'true' : 'false'} data-bind={`data-on:on.${k} aria-expanded:ex.${k}`} data-do={`click:pick.${k} mouseenter:hov.${k} mouseleave:out`}>
+      <slot name="icone" /><span class="ln"><span class="lt">{titre}</span><span class="lc">{sousTitre}<span class="lm" aria-hidden="true">{separateur}{droite}</span></span></span><span class="lo">{droite}</span>
+    </button>
+  </h2>
+) : (
+  <div role="heading" aria-level="2">
+    <button type="button" class="lr" style={`--c: ${couleur}`} data-on={ouvert ? '1' : '0'} aria-expanded={ouvert ? 'true' : 'false'} data-bind={`data-on:on.${k} aria-expanded:ex.${k}`} data-do={`click:pick.${k} mouseenter:hov.${k} mouseleave:out`}>
+      <slot name="icone" /><span class="ln"><span class="lt">{titre}</span><span class="lc">{sousTitre}<span class="lm" aria-hidden="true">{separateur}{droite}</span></span>{decouvrir && <span class="ld lv" aria-hidden="true">Découvrir<Fleche /></span>}</span><span class="lo">{droite}{decouvrir && <span class="ld" aria-hidden="true">Découvrir<Fleche /></span>}</span>
+    </button>
+  </div>
+)}

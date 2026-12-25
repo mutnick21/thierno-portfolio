@@ -1,10 +1,67 @@
-﻿---
-import Layout from '../layouts/Layout.astro';
-import Projects from '../components/Projects.astro';
 ---
-<Layout
-  title="Projets — Thierno Abdoulaye Sall"
-  description="SD-WAN Fortinet, interconnexion multi-AS en BGP, SOC Wazuh, WAF FortiWeb en stage, SI Linux complet : les projets réseau, sécurité, système et data de Thierno Abdoulaye Sall."
->
-  <Projects />
+import Layout from '../layouts/Layout.astro';
+import Ligne from '../components/Ligne.astro';
+import ProjetPanneau from '../components/ProjetPanneau.astro';
+import AppelContact from '../components/AppelContact.astro';
+import { projets } from '../data/projets';
+import { couleurs, cv } from '../data/site';
+import '../styles/liste.css';
+---
+<Layout title="Projets · Thierno Abdoulaye Sall" description="Les projets réseau, sécurité, données et web de Thierno Abdoulaye Sall." page="projets">
+  <section class="lg">
+    <div class="lg-g">
+      <h1 class="titre projets-titre" data-in>Tous les projets</h1>
+      <ol data-in>
+        {projets.map((p, i) => (
+          <li id={p.id}>
+            <Ligne index={i} couleur={cv(p.couleur)} titre={p.titre} sousTitre={p.categorie} droite={p.outil}>
+              <svg slot="icone" class="lp" aria-hidden="true" viewBox="0 0 56 56" set:html={p.icone} />
+            </Ligne>
+            <div class="mo" style={`background: ${couleurs[p.couleur]}; color: var(--encre)`} data-on={i === 0 ? '1' : '0'} data-bind={`data-on:on.p${i}`}>
+              <ProjetPanneau projet={p} />
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div class="pan" data-in>
+      {projets.map((p, i) => (
+        <div class="pv" style={`background: ${couleurs[p.couleur]}; color: var(--encre)`} data-on={i === 0 ? '1' : '0'} data-bind={`data-on:on.p${i}`}>
+          <ProjetPanneau projet={p} />
+        </div>
+      ))}
+    </div>
+  </section>
+  <AppelContact />
+
+  <!-- sans JavaScript : tous les panneaux s'affichent sous leur ligne -->
+  <noscript><style>.pan { display: none !important } .lg { display: block !important } .lg ol { padding-right: var(--marge) !important } .mo { display: flex !important; flex-direction: column; gap: 22px; margin: 8px 0 20px; padding: 24px 20px; border-radius: 28px } .mo .pz { flex: none; height: 250px }</style></noscript>
 </Layout>
+
+<style>
+  .projets-titre { padding: clamp(20px, 2vw, 32px) 0 clamp(24px, 2.2vw, 36px); font-size: clamp(46px, 6.6vw, 116px); color: var(--blanc) }
+</style>
+
+<script>
+  import { Site } from '../scripts/site.js';
+  import { projets } from '../data/projets';
+
+  /* /projets/#fortiweb ouvre directement ce projet */
+  const depart = Math.max(0, projets.findIndex((p) => '#' + p.id === location.hash));
+
+  class Page extends Site {
+    state = { vu: depart };
+    renderVals() {
+      const on = {}, ex = {}, pick = {}, hov = {};
+      for (let k = 0; k < projets.length; k++) {
+        const v = this.state.vu === k;
+        on['p' + k] = v ? '1' : '0';
+        ex['p' + k] = v ? 'true' : 'false';
+        pick['p' + k] = () => { clearTimeout(this.tard); this.setState({ vu: k }); };
+        hov['p' + k] = () => { clearTimeout(this.tard); if (window.matchMedia('(min-width: 901px)').matches) this.tard = setTimeout(() => this.setState({ vu: k }), 140); };
+      }
+      return { on, ex, pick, hov, out: () => clearTimeout(this.tard), navRef: this.navRef, v1: this.v1, v2: this.v2, v3: this.v3 };
+    }
+  }
+  new Page().start();
+</script>

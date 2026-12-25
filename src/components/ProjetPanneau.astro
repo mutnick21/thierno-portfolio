@@ -1,0 +1,21 @@
+---
+/* Le contenu d'un panneau de projet : schéma, titre, phrase, boutons.
+   Utilisé deux fois par projet : sous la ligne (téléphone) et à droite
+   (ordinateur). Un bouton sans adresse n'est pas affiché. */
+import ProjetSchema from './ProjetSchema.astro';
+import type { Projet } from '../data/projets';
+
+interface Props { projet: Projet }
+const { projet } = Astro.props;
+const { video, rapport, site } = projet.liens;
+const aDesLiens = Boolean(video || rapport || site);
+---
+<div class="pz"><ProjetSchema projet={projet} /></div>
+<div class="pl"><p class="pt">{projet.titre}</p><p class="ph">{projet.phrase}</p></div>
+{aDesLiens && (
+  <div class="pa">
+    {video && <a class="pb" href={video}><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5 L15 9 L5 15.5 Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></svg>Voir la vidéo</a>}
+    {rapport && <a class="pb pr" href={rapport}>Lire le rapport</a>}
+    {site && <a class="pb" href={site.href}>{site.texte}</a>}
+  </div>
+)}

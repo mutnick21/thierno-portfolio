@@ -1,0 +1,62 @@
+---
+/* Dessine le schéma d'un projet à partir de ses données (src/data/projets.ts).
+   Les traits sont en SVG étiré sur 1000 × 440 ; les boîtes et les ronds sont
+   des éléments HTML placés en pourcentage, pour que le texte garde sa taille.
+   Rendu identique à la maquette. */
+import { couleurs } from '../data/site';
+import type { Projet } from '../data/projets';
+
+interface Props { projet: Projet }
+const { projet } = Astro.props;
+const { schema } = projet;
+const c = couleurs[projet.couleur];
+const encre = '#190A12';
+const blanc = couleurs.blanc;
+
+const place = (x: number, y: number, t = 'translate(-50%, -50%)') =>
+  `display: block; position: absolute; left: ${x}%; top: ${y}%; transform: ${t};`;
+const centre = 'display: flex; align-items: center; justify-content: center; text-align: center;';
+---
+{schema.type === 'reseau' && (
+  <span role="img" aria-label={schema.label} style="display: block; position: relative; height: 100%">
+    <svg aria-hidden="true" viewBox="0 0 1000 440" preserveAspectRatio="none" style="display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible">
+      {schema.traits.map((t) => (
+        <Fragment>
+          <path d={t.d} fill="none" stroke={encre} stroke-width={t.w} stroke-linecap="round" vector-effect="non-scaling-stroke" stroke-dasharray={t.pointille} />
+          {t.flux && <path class="flux" d={t.d} fill="none" stroke={c} stroke-width="6" stroke-dasharray="16 44" stroke-linecap="round" vector-effect="non-scaling-stroke" />}
+        </Fragment>
+      ))}
+    </svg>
+    {schema.noeuds.map((n) => {
+      if (n.type === 'boite') return (
+        <span style={`${place(n.x, n.y)} width: ${n.l}; height: ${n.h}; box-sizing: border-box; border-radius: 22px; background: ${n.clair ? blanc : encre}; color: ${n.clair ? encre : c}; ${centre} line-height: 1.1; font-weight: ${n.gras ? 800 : 700}; font-size: ${n.fs}`}>
+          {n.texte?.map((l, i) => <Fragment>{i > 0 && <br />}{l}</Fragment>)}
+        </span>
+      );
+      if (n.type === 'rond') return (
+        <span style={`${place(n.x, n.y)} width: ${n.l}; aspect-ratio: 1 / 1; border-radius: 50%; background: ${n.clair ? blanc : encre}; color: ${n.clair ? encre : c}; ${centre} line-height: 1.05; font-weight: 800; font-size: ${n.fs}`}>{n.texte?.[0]}</span>
+      );
+      if (n.type === 'pastille') return (
+        <span style={`${place(n.x, n.y)} padding: 4px 14px; border-radius: 18px; background: ${c}; color: ${encre}; font-weight: 700; font-size: 17px; white-space: nowrap`}>{n.texte?.[0]}</span>
+      );
+      if (n.type === 'brique') return (
+        <span style={`${place(n.x, n.y, n.cote === 'g' ? 'translate(-102%, -50%)' : 'translate(2%, -50%)')} width: clamp(34px, 5.4cqi, 78px); height: 21%; border-radius: 12px; background: ${encre}`}></span>
+      );
+      return (
+        <span aria-hidden="true" style={`${place(n.x, n.y)} width: ${n.l}; aspect-ratio: 1 / 1; border-radius: 50%; border: 3px solid ${encre}; box-sizing: border-box; opacity: ${n.opacite}`}></span>
+      );
+    })}
+  </span>
+)}
+{schema.type === 'barres' && (
+  <span style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 2cqi, 32px); align-items: end; height: 100%">
+    {schema.barres.map((b) => (
+      <span style={`width: 100%; height: ${b.hauteur}; padding: 0 12px; box-sizing: border-box; border-radius: 16cqi 16cqi 24px 24px; background: ${couleurs[b.couleur]}; color: ${encre}; ${centre} font-weight: 600; font-size: 17px; line-height: 1.2`}>{b.texte}</span>
+    ))}
+  </span>
+)}
+{schema.type === 'icone' && (
+  <span style={`${centre} height: 100%`}>
+    <svg class="hp" aria-hidden="true" viewBox="0 0 56 56" style={`--c: ${c}; width: clamp(120px, 30cqi, 220px); height: clamp(120px, 30cqi, 220px)`} set:html={projet.icone} />
+  </span>
+)}
