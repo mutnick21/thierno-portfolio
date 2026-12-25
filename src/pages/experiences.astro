@@ -163,6 +163,18 @@ const ouvert = (k: number) => (k === 0 ? '1' : '0');
   .aquatus-h2 { font-size: clamp(72px, 15vw, 270px); line-height: .82; margin-left: -.03em; text-wrap: balance }
   .prix { font-size: clamp(26px, 2.5vw, 42px); line-height: 1.05; max-width: 17em }
   .role-h2 { font-size: clamp(42px, 5.6vw, 98px); text-wrap: balance }
+
+  /* téléphone : tailles réduites */
+  @media (max-width: 760px) {
+    .exp-h1 { font-size: clamp(38px, 11.5vw, 66px) }
+    .pro-h2 { font-size: clamp(34px, 10vw, 50px) }
+    .soc-h2 { font-size: 34px }
+    .enactus-h2 { font-size: clamp(38px, 11vw, 56px) }
+    .nos-projets { font-size: 32px }
+    .aquatus-h2 { font-size: clamp(44px, 13vw, 72px) }
+    .prix { font-size: 21px }
+    .role-h2 { font-size: 32px }
+  }
 </style>
 
 <script>

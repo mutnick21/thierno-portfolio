@@ -19,6 +19,13 @@ import Layout from '../layouts/Layout.astro';
   .introuvable-h1 { font-size: clamp(56px, 10.4vw, 184px); text-wrap: balance }
   .introuvable-texte { margin: 28px 0 32px; font-size: clamp(19px, 1.65vw, 26px); max-width: 30em; color: var(--gris) }
   .introuvable-boutons { display: flex; flex-wrap: wrap; gap: 12px }
+
+  /* téléphone : tailles réduites */
+  @media (max-width: 760px) {
+    .erreur { font-size: 17px }
+    .introuvable-h1 { font-size: clamp(38px, 11vw, 56px) }
+    .introuvable-texte { font-size: 17px }
+  }
 </style>
 
 <script>

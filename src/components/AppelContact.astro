@@ -11,4 +11,11 @@
   .appel { background: var(--peche); color: var(--encre); padding-top: 56px; padding-bottom: 72px }
   .appel-sur { font-size: 20px; font-weight: 600 }
   .appel-titre { display: block; line-height: .95; font-size: clamp(52px, 9vw, 152px) }
+
+  /* téléphone : tailles réduites */
+  @media (max-width: 760px) {
+    .appel { padding-top: 44px; padding-bottom: 60px }
+    .appel-sur { font-size: 17px }
+    .appel-titre { font-size: clamp(38px, 11vw, 52px) }
+  }
 </style>

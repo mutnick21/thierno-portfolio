@@ -136,6 +136,18 @@ const trace = 'M-90 250 L215 250 C280 250 270 200 335 200 L480 200 C545 200 540 
   .pied-liens a { min-height: 44px; display: inline-flex; align-items: center }
   .pied span:last-child { align-self: center }
   #contact a:focus-visible { outline-color: var(--encre) }
+
+  /* téléphone : tailles réduites */
+  @media (max-width: 760px) {
+    .accueil-titre { font-size: clamp(40px, 12vw, 66px) }
+    .accueil-nom { margin-top: 22px; font-size: 22px }
+    .accueil-role { font-size: 17px }
+    .accueil-ecole { font-size: 15px; margin-bottom: 24px }
+    .grand, .contact-titre { font-size: clamp(36px, 10.5vw, 56px) }
+    .pn { font-size: 20px }
+    .contact-bt { min-height: 56px; padding: 0 28px; font-size: 18px }
+    .contact-texte { font-size: 17px }
+  }
 </style>
 
 <script>

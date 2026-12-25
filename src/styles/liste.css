@@ -36,3 +36,6 @@
 @media (min-width: 901px) { .lr[data-on="1"] .lt { color: var(--c) } .lr[data-on="1"] .ln { transform: translateX(10px) } }
 @media (max-width: 900px) { .lg { display: block; padding-bottom: 88px } .lg ol { padding-right: var(--marge) } .pan { display: none } .mo[data-on="1"] { display: flex; flex-direction: column; gap: 22px; margin: 8px 0 20px; padding: 24px 20px; border-radius: 28px } .mo .pz { flex: none; height: 250px } }
 @media (prefers-reduced-motion: reduce) { .ln, .lt, .pv, .pv[data-on="1"] { transition: none } .pv[data-on="1"] > div, .pv[data-on="1"] .pz, .pv[data-on="1"] .pl, .pv[data-on="1"] .pa { animation: none } }
+
+/* téléphone : tailles réduites */
+@media (max-width: 760px) { .lt { font-size: 22px } .lc { font-size: 15px } .ph { font-size: 16px } .pb { min-height: 46px; font-size: 16px } }
