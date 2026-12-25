@@ -47,8 +47,8 @@ src/
     CertSchema.astro       les schémas des certifications
     AppelContact.astro     la feuille « Me contacter »
     Fleche.astro
-  layouts/Layout.astro     <head> (SEO, partage, JSON-LD), menu, ondes
-  scripts/site.js          menu, feuilles qui glissent, ondes (repris de la maquette)
+  layouts/Layout.astro     <head> (SEO, partage, JSON-LD), polices, menu
+  scripts/site.js          menu (et menu du téléphone), feuilles qui glissent
   styles/
     site.css         couleurs (variables CSS), menu, feuilles, accueil
     liste.css        liste + panneau (Projets, Expériences)
@@ -76,15 +76,20 @@ public/
 - **Couleurs** : variables CSS dans `src/styles/site.css` (`--aubergine`,
   `--peche`, `--rose`, `--turquoise`, `--blanc`, plus `--encre`, `--gris`,
   `--trait`).
-- **Police** : Bricolage Grotesque, auto-hébergée (`@fontsource-variable`, axes
-  graisse et largeur).
+- **Polices** : Instrument Serif pour les titres, Geist pour le texte, toutes deux
+  auto-hébergées (`@fontsource`). Sept tailles communes (`--t-hero` à
+  `--t-petit`) dans `src/styles/site.css` : chaque titre et chaque texte en
+  prend une.
 - **Menu** : un câble qui remonte autour de la rubrique ouverte et se branche sur
-  « Contact ». Toutes les rubriques restent visibles, sur deux lignes sur
-  téléphone. Sur l'accueil, la rubrique suit le défilement.
+  « Contact ». Sur téléphone, la barre garde la rubrique ouverte et un bouton
+  Menu qui déplie toutes les rubriques en plein écran (sans JavaScript : barre
+  sur deux lignes). Sur l'accueil, la rubrique suit le défilement.
 - **Feuilles** : chaque partie est arrondie en haut et glisse sur la précédente
   (position collante calculée par `src/scripts/site.js`).
-- **Changement de page** : trois ondes de couleur partent du lien cliqué.
-- **`prefers-reduced-motion`** coupe tout : feuilles, ondes, schémas animés.
+- **Changement de page** : transition native du navigateur (View Transitions) ;
+  le menu reste en place, la page suivante arrive en fondu. Pages préchargées.
+- **CV** : `public/cv.pdf`, proposé dans Contact et sur l'accueil.
+- **`prefers-reduced-motion`** coupe tout : feuilles, transitions, schémas animés.
 
 ## Accessibilité
 
