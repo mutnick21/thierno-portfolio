@@ -4,7 +4,10 @@
      garder un vrai repère « contenu principal » ;
    - les liens internes sont des adresses Astro (/projets/) et non plus des
      fichiers .html ;
-   - une ancre dans l'adresse (/#parcours) ouvre directement la bonne partie.
+   - une ancre dans l'adresse (/#parcours) ouvre directement la bonne partie ;
+   - sur téléphone, un bouton Menu déplie les rubriques (menu()) ;
+   - la couleur de la dernière onde est retenue pour la page suivante, qui
+     s'ouvre en la levant (public/entree.js et site.css).
 
    Dans le HTML :
    data-ref="nom"            appelle this.nom(element) au demarrage
@@ -46,6 +49,9 @@ export class Site {
     this.calm = window.matchMedia('(prefers-reduced-motion: reduce)');
     this.sheets = Array.from(main.children).filter((s) => s.tagName === 'SECTION' || s.classList.contains('fe'));
     this.ease = 'cubic-bezier(.16,.84,.24,1)';
+    this.preparerMenu();
+    /* retour arrière : la page revient du cache avec les ondes encore posées */
+    window.addEventListener('pageshow', (e) => { if (e.persisted) this.nettoyer(); });
     this.onScroll = () => this.follow();
     this.onSize = () => { this.stack(); this.follow(); };
     this.onClick = (e) => this.click(e);
@@ -64,6 +70,47 @@ export class Site {
     if (cible && but !== 'accueil') requestAnimationFrame(() => this.go(this.place(cible) - this.nav.offsetHeight, false));
     else this.arrive();
     this.watch();
+  }
+  /* Menu du téléphone : le bouton déplie toutes les rubriques en plein écran. */
+  preparerMenu() {
+    this.menuBt = this.nav.querySelector('.nm');
+    this.menuPan = this.nav.querySelector('.np');
+    if (!this.menuBt || !this.menuPan) return;
+    this.menuBt.addEventListener('click', () => this.menu(!this.ouvert));
+    document.addEventListener('keydown', (e) => this.toucheMenu(e));
+    const etroit = window.matchMedia('(max-width: 760px)');
+    etroit.addEventListener('change', () => { if (!etroit.matches) this.menu(false, true); });
+  }
+  menu(ouvrir, sansFocus) {
+    if (!this.menuPan || ouvrir === !!this.ouvert) return;
+    this.ouvert = ouvrir;
+    const b = this.menuBt, p = this.menuPan;
+    b.setAttribute('aria-expanded', String(ouvrir));
+    b.querySelector('.nm-t').textContent = ouvrir ? 'Fermer' : 'Menu';
+    /* la page derrière ne défile plus tant que le menu est ouvert */
+    document.documentElement.style.overflow = ouvrir ? 'hidden' : '';
+    if (!ouvrir) {
+      p.hidden = true;
+      if (!sansFocus) b.focus({ preventScroll: true });
+      return;
+    }
+    p.hidden = false;
+    p.scrollTop = 0;
+    if (!this.calm.matches) {
+      p.animate([{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 420, easing: this.ease });
+      p.querySelectorAll('li, .npc').forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'none' }], { duration: 460, delay: 70 + i * 40, easing: this.ease, fill: 'backwards' }));
+    }
+    p.querySelector('a').focus({ preventScroll: true });
+  }
+  toucheMenu(e) {
+    if (!this.ouvert) return;
+    if (e.key === 'Escape') { e.preventDefault(); this.menu(false); return; }
+    if (e.key !== 'Tab') return;
+    /* le focus reste dans le menu ouvert */
+    const f = [this.menuBt, ...this.menuPan.querySelectorAll('a')];
+    const i = f.indexOf(document.activeElement);
+    if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && (i === -1 || i === f.length - 1)) { e.preventDefault(); f[0].focus(); }
   }
   /* Retient la partie de l'accueil a ouvrir apres un changement de page. */
   vers(v) {
@@ -117,6 +164,7 @@ export class Site {
   click(e) {
     const a = e.target.closest && e.target.closest('a[href]');
     if (!a || a === this.pass || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (this.ouvert && this.menuPan.contains(a)) this.menu(false, true);
     const href = a.getAttribute('href');
     if (href.charAt(0) === '#') {
       const s = this.sheets.find((x) => '#' + x.id === href);
@@ -149,11 +197,20 @@ export class Site {
     const autres = ['#8FD3CC', '#E88BA6', '#F6DBC0'].filter((c) => c.toLowerCase() !== color.toLowerCase());
     this.w1.style.background = autres[0]; this.w2.style.background = autres[1];
     this.w3.style.background = color;
-    w.forEach((el, i) => el.animate([{ clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(${R}px at ${x}px ${y}px)` }], { duration: 620, delay: i * 110, easing: 'cubic-bezier(.6,.02,.25,1)', fill: 'both' }));
+    w.forEach((el, i) => el.animate([{ clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(${R}px at ${x}px ${y}px)` }], { duration: 500, delay: i * 80, easing: 'cubic-bezier(.6,.02,.25,1)', fill: 'both' }));
+    /* la page suivante s'ouvrira en levant cette couleur */
+    try { sessionStorage.setItem('onde', color); } catch (err) { /* sans effet d'arrivée */ }
     this.leave = setTimeout(() => {
       this.pass = a; a.click(); this.pass = null;
-      this.clean = setTimeout(() => { this.leave = null; box.style.display = 'none'; w.forEach((el) => el.getAnimations().forEach((n) => n.cancel())); }, 500);
-    }, 850);
+      /* filet : si la page suivante ne vient pas (hors ligne), on découvre l'ancienne */
+      this.clean = setTimeout(() => this.nettoyer(), 4000);
+    }, 680);
+  }
+  nettoyer() {
+    clearTimeout(this.leave); clearTimeout(this.clean);
+    this.leave = null;
+    if (this.w3) { this.w3.parentElement.style.display = 'none'; [this.w1, this.w2, this.w3].forEach((el) => el.getAnimations().forEach((n) => n.cancel())); }
+    this.menu(false, true);
   }
   rise(el, delay, y) {
     if (!el || this.calm.matches) return;

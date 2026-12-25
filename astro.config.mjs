@@ -5,6 +5,9 @@ export default defineConfig({
   // à l'image de partage, qui exigent des URL absolues
   site: 'https://thierno-portfolio-rho.vercel.app',
   trailingSlash: 'ignore',
+  // les pages du site se chargent en avance dès que leur lien est visible :
+  // à la fin des ondes, la page suivante est déjà là
+  prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
   // anciennes adresses du site : en ligne, vercel.json renvoie une vraie
   // redirection 308 ; ces pages servent de filet en local et ailleurs
   redirects: {

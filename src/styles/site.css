@@ -70,7 +70,7 @@ section[id] { scroll-margin-top: 80px }
   --w: 7px; --r: 18px; --i: 34px; --g: var(--marge);
   padding: 0 var(--g) 0 calc(var(--g) - var(--i));
 }
-.nv nav { display: flex; align-items: stretch; flex: 1 }
+.nv nav:not(.np) { display: flex; align-items: stretch; flex: 1 }
 .nv::before { content: ''; position: absolute; left: 0; bottom: 0; width: calc(var(--g) - var(--i)); height: var(--w); background: var(--c); transition: background .3s }
 .ni { position: relative; display: flex; align-items: center; padding: 6px var(--i) 0; font-size: 19px; font-weight: 600; text-decoration: none; white-space: nowrap }
 .ni > span:last-child { position: relative }
@@ -93,11 +93,73 @@ section[id] { scroll-margin-top: 80px }
 @media (max-width: 1080px) { .nv { --i: 16px } .ni[aria-current=page] { padding-left: calc(var(--i) + 7px); padding-right: calc(var(--i) + 7px) } .ni, .nc { font-size: 17px } .nc { padding: 0 20px } }
 @media (max-width: 900px) { .nv { --i: 14px } .ni[aria-current=page] { padding-left: calc(var(--i) + 11px); padding-right: calc(var(--i) + 11px) } .ni, .nc { font-size: 16px } .nc { padding: 0 16px } .ns { width: 36px } }
 @media (max-width: 760px) { .nv { height: 68px; --w: 5px; --r: 10px; --i: 11px; --g: 20px } .ni, .nc { font-size: 15px } .na { border-radius: 16px 16px 0 0; top: 10px } .ns { width: 26px; height: 68px } .ns path { stroke-width: 5px } .nc { min-height: 44px; padding: 0 13px; border-radius: 12px } .ni[aria-current=page] { padding-left: calc(var(--i) + 5px); padding-right: calc(var(--i) + 5px) } }
-@media (max-width: 640px) { .nv { height: 108px; --i: 16px; padding: 0 10px 0 0 } .nv::before { display: none } .nv nav { flex-wrap: wrap; align-content: flex-start } .ni { height: 54px; box-sizing: border-box; font-size: 16px } .ni[aria-current=page] { padding-left: var(--i); padding-right: var(--i) } .na { top: 7px; border-radius: 14px 14px 0 0 } .nb { display: block; flex: 1; align-self: flex-end; height: var(--w); margin-right: -10px; background: var(--c); transition: background .3s } .nk { display: block; flex-basis: 100%; height: 0 } .ns { width: 22px; height: 54px } .nc { min-height: 44px; padding: 0 14px; font-size: 15px } }
+@media (max-width: 640px) { .nv { height: 108px; --i: 16px; padding: 0 10px 0 0 } .nv::before { display: none } .nv nav:not(.np) { flex-wrap: wrap; align-content: flex-start } .ni { height: 54px; box-sizing: border-box; font-size: 16px } .ni[aria-current=page] { padding-left: var(--i); padding-right: var(--i) } .na { top: 7px; border-radius: 14px 14px 0 0 } .nb { display: block; flex: 1; align-self: flex-end; height: var(--w); margin-right: -10px; background: var(--c); transition: background .3s } .nk { display: block; flex-basis: 100%; height: 0 } .ns { width: 22px; height: 54px } .nc { min-height: 44px; padding: 0 14px; font-size: 15px } }
 @media (max-width: 389px) { .nv { --i: 13px } }
 @media (max-width: 359px) { .nv { --i: 11px } .ni[aria-current=page] { padding-left: 15px; padding-right: 15px } .ni, .nc { font-size: 14px } .nc { padding: 0 11px } .ns { width: 14px } }
 @media (max-width: 760px) { section[id] { scroll-margin-top: 68px } }
 @media (max-width: 640px) { section[id] { scroll-margin-top: 108px } }
+
+/* ---------- Téléphone : la rubrique ouverte, puis un bouton Menu ----------
+   html.js est posé par public/entree.js : sans JavaScript, le bouton ne
+   servirait à rien, donc la barre sur deux lignes ci-dessus reste. */
+.nm, .np { display: none }
+@media (max-width: 760px) {
+  .js .nv { height: 64px; --w: 5px; --r: 10px; --i: 16px; --g: 20px; padding: 0 12px 0 calc(var(--g) - var(--i)) }
+  .js .nv::before { display: block }
+  .js .nv nav:not(.np) { flex-wrap: nowrap; min-width: 0 }
+  .js .ni:not([aria-current=page]), .js .nb, .js .nk, .js .nc { display: none }
+  .js .ni { height: auto; font-size: 17px }
+  .js .ni[aria-current=page] { padding-left: calc(var(--i) + 4px); padding-right: calc(var(--i) + 4px) }
+  .js .na { top: 9px; border-radius: 14px 14px 0 0 }
+  .js .ns { width: 26px; height: 64px }
+  .js .nm {
+    display: inline-flex; align-items: center; gap: 10px; align-self: center; flex: none;
+    min-height: 44px; padding: 0 16px; border: 0; border-radius: 12px;
+    background: var(--c); color: var(--aubergine); font: inherit; font-size: 16px; font-weight: 800;
+    cursor: pointer; transition: background .3s;
+  }
+  .nm:focus-visible { outline-color: var(--blanc) }
+  .nm-i { position: relative; display: block; width: 18px; height: 12px }
+  .nm-i i { position: absolute; left: 0; width: 100%; height: 2.5px; border-radius: 2px; background: currentColor; transition: transform .35s var(--ease), top .35s var(--ease) }
+  .nm-i i:first-child { top: 1px }
+  .nm-i i:last-child { top: 8.5px }
+  .nm[aria-expanded=true] .nm-i i:first-child { top: 4.75px; transform: rotate(45deg) }
+  .nm[aria-expanded=true] .nm-i i:last-child { top: 4.75px; transform: rotate(-45deg) }
+
+  .js .np:not([hidden]) {
+    display: flex; flex-direction: column;
+    position: fixed; left: 0; right: 0; top: 64px; bottom: 0; z-index: 1;
+    padding: 20px var(--marge) max(28px, env(safe-area-inset-bottom)); box-sizing: border-box;
+    overflow-y: auto; overscroll-behavior: contain; background: var(--aubergine);
+  }
+  .np ol { list-style: none; margin: 0; padding: 0 }
+  .np li { border-top: 1px solid var(--trait) }
+  .np li:last-child { border-bottom: 1px solid var(--trait) }
+  .npl {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 66px;
+    font-size: 30px; font-weight: 800; font-stretch: 92%; letter-spacing: -.02em; line-height: 1.05;
+    text-decoration: none; color: var(--blanc);
+  }
+  .npl .fl { width: 22px; height: 22px; opacity: .55; transition: transform .35s var(--ease), opacity .2s }
+  .npl[aria-current=page] { color: var(--c) }
+  .npl[aria-current=page] .fl, .npl:hover .fl { opacity: 1; transform: translateX(4px) }
+  .npc {
+    display: flex; align-items: center; justify-content: center; margin-top: 28px; min-height: 56px;
+    border-radius: 16px; background: var(--c); color: var(--aubergine);
+    font-size: 19px; font-weight: 800; text-decoration: none;
+  }
+  .npc:focus-visible { outline-color: var(--blanc) }
+}
+
+/* ---------- Arrivée sur une page : la couleur des ondes se lève ----------
+   html.arrivee et --onde sont posés par public/entree.js, avant le premier
+   affichage, pour que la nouvelle page n'apparaisse pas d'un coup. */
+.arrivee body::after {
+  content: ''; position: fixed; inset: 0 0 -90px; z-index: 60; pointer-events: none;
+  background: var(--onde, #26101C); border-radius: 0 0 50% 50% / 0 0 90px 90px;
+  animation: leve .7s cubic-bezier(.7, 0, .2, 1) .04s forwards;
+}
+@keyframes leve { to { transform: translateY(-100%) } }
 
 /* ---------- Grilles d'icônes de l'accueil ---------- */
 .hg { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 28px clamp(10px, 1.3vw, 22px); margin-top: clamp(36px, 4vw, 68px) }
@@ -143,4 +205,13 @@ section[id] { scroll-margin-top: 80px }
 @media (prefers-reduced-motion: reduce) {
   .flux, .na, .or1, .or2, .or3 { animation: none }
   .fl { transition: none }
+}
+
+/* téléphone : tailles réduites (le reste est dans chaque page) */
+@media (max-width: 760px) {
+  .racine { font-size: 17px }
+  .bt { min-height: 48px; padding: 0 22px; font-size: 16px }
+  .he > span:nth-child(2) { font-size: 32px }
+  .ht .hc { font-size: 17px }
+  .hc { font-size: 15px }
 }

@@ -1,10 +1,16 @@
 ---
-/* Le menu-câble. Toutes les rubriques restent visibles à toutes les tailles
-   (sur deux lignes sur téléphone), sans bouton « Menu ».
+/* Le menu-câble.
+   Sur ordinateur et tablette, toutes les rubriques sont visibles et le câble
+   remonte autour de la rubrique ouverte.
+   Sur téléphone (760 px et moins, JavaScript actif), la barre ne garde que la
+   rubrique ouverte et un bouton « Menu » qui déplie toutes les rubriques en
+   plein écran (voir menu() dans src/scripts/site.js). Sans JavaScript, la
+   barre reste sur deux lignes, sans bouton.
    Sur l'accueil, Accueil, Parcours et Contact sont des ancres, et la
-   rubrique ouverte suit le défilement (data-bind, voir src/scripts/site.js).
-   Ailleurs, elles ramènent à l'accueil et data-vers retient la partie à
-   ouvrir à l'arrivée. */
+   rubrique ouverte suit le défilement (data-bind). Ailleurs, elles ramènent
+   à l'accueil et data-vers retient la partie à ouvrir à l'arrivée. */
+import Fleche from './Fleche.astro';
+
 export type Rubrique = 'accueil' | 'projets' | 'experiences' | 'certifications' | 'aucune';
 
 interface Props {
@@ -24,6 +30,7 @@ const liens: Lien[] = [
   { cle: 'certifications', texte: 'Certifications', href: '/certifications/', bind: 'certif' },
 ];
 const courant = (cle: string) => (cle === page ? 'page' : undefined);
+const contact = { href: accueil ? '#contact' : '/#contact', vers: accueil ? undefined : 'contact' };
 ---
 <header data-ref="navRef" class="nv" style={`--c: ${cable}`} data-bind={accueil ? '--c:cable' : undefined}>
   <nav aria-label="Principale">
@@ -41,6 +48,27 @@ const courant = (cle: string) => (cle === page ? 'page' : undefined);
     ))}
     <span class="nl" aria-hidden="true"></span>
     <svg class="ns" aria-hidden="true" viewBox="0 0 64 80" preserveAspectRatio="none"><path d="M0 76.5 C36 76.5 26 41 64 41" fill="none" stroke="currentColor" stroke-width="7" vector-effect="non-scaling-stroke" /></svg>
-    <a class="nc" href={accueil ? '#contact' : '/#contact'} data-vers={accueil ? undefined : 'contact'}>Contact</a>
+    <a class="nc" href={contact.href} data-vers={contact.vers}>Contact</a>
+  </nav>
+
+  <button class="nm" type="button" aria-expanded="false" aria-controls="menu-tel">
+    <span class="nm-i" aria-hidden="true"><i></i><i></i></span><span class="nm-t">Menu</span>
+  </button>
+
+  <nav class="np" id="menu-tel" aria-label="Menu" hidden>
+    <ol>
+      {liens.map((l) => (
+        <li>
+          <a
+            class="npl"
+            href={l.href}
+            aria-current={courant(l.cle)}
+            data-vers={!accueil && l.vers ? l.vers : undefined}
+            data-bind={accueil ? `aria-current:cur.${l.bind}` : undefined}
+          ><span>{l.texte}</span><Fleche /></a>
+        </li>
+      ))}
+    </ol>
+    <a class="npc" href={contact.href} data-vers={contact.vers}>Contact</a>
   </nav>
 </header>
