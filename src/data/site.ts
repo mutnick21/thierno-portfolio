@@ -20,11 +20,11 @@ export const mailtoHref = `mailto:${site.email}`;
    (src/styles/site.css) ; ces valeurs servent au JS des ondes, qui a besoin
    des codes hexadécimaux. */
 export const couleurs = {
-  aubergine: '#26101C',
-  peche: '#F6DBC0',
-  rose: '#E88BA6',
-  turquoise: '#8FD3CC',
-  blanc: '#FFF6EE',
+  aubergine: '#0E0E10',
+  peche: '#F0EDE6',
+  rose: '#9EAEFF',
+  turquoise: '#2FB9B6',
+  blanc: '#F3F3F6',
 } as const;
 
 export type Couleur = keyof typeof couleurs;

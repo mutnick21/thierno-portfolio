@@ -2,14 +2,14 @@
    Les cinq couleurs de la maquette, et les trois teintes dérivées qu'elle
    utilise, passent par des variables. */
 :root {
-  --aubergine: #26101C;
-  --peche: #F6DBC0;
-  --rose: #E88BA6;
-  --turquoise: #8FD3CC;
-  --blanc: #FFF6EE;
-  --encre: #190A12;   /* texte sur fond clair */
-  --gris: #CDB4B8;    /* texte secondaire sur aubergine */
-  --trait: #573746;   /* filets sur aubergine */
+  --aubergine: #0E0E10;
+  --peche: #F0EDE6;
+  --rose: #9EAEFF;
+  --turquoise: #2FB9B6;
+  --blanc: #F3F3F6;
+  --encre: #121215;   /* texte sur fond clair */
+  --gris: #A1A1AA;    /* texte secondaire sur aubergine */
+  --trait: #2e2e34;   /* filets sur aubergine */
   --ease: cubic-bezier(.16, .84, .24, 1);
   --marge: clamp(20px, 4.45vw, 88px);
   color-scheme: dark;
@@ -156,7 +156,7 @@ section[id] { scroll-margin-top: 80px }
    affichage, pour que la nouvelle page n'apparaisse pas d'un coup. */
 .arrivee body::after {
   content: ''; position: fixed; inset: 0 0 -90px; z-index: 60; pointer-events: none;
-  background: var(--onde, #26101C); border-radius: 0 0 50% 50% / 0 0 90px 90px;
+  background: var(--onde, #0E0E10); border-radius: 0 0 50% 50% / 0 0 90px 90px;
   animation: leve .7s cubic-bezier(.7, 0, .2, 1) .04s forwards;
 }
 @keyframes leve { to { transform: translateY(-100%) } }

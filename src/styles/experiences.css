@@ -29,10 +29,10 @@
 .eb { display: block; width: 100%; height: 100%; box-sizing: border-box; padding: 14px }
 @keyframes eau { to { stroke-dashoffset: -36 } }
 .ei[data-pos="0"] .eau { animation: eau 1.6s linear infinite }
-.ev { display: flex; align-items: center; gap: clamp(16px, 1.7vw, 28px); border-bottom: 2px solid #190A1226 }
+.ev { display: flex; align-items: center; gap: clamp(16px, 1.7vw, 28px); border-bottom: 2px solid #12121526 }
 .eu { min-height: 48px; padding: 0; margin-bottom: -2px; border: 0; border-bottom: 4px solid transparent; background: none; color: var(--encre); font: inherit; font-size: clamp(17px, 1.3vw, 20px); font-weight: 600; white-space: nowrap; cursor: pointer }
 .eu[data-on="1"] { font-weight: 800; border-bottom-color: var(--encre) }
-.eu:hover { border-bottom-color: #190A1280 }
+.eu:hover { border-bottom-color: #12121580 }
 .eu[data-on="1"]:hover { border-bottom-color: var(--encre) }
 .ex { display: grid; place-items: center; width: 44px; height: 44px; margin-left: auto; border: 2px solid var(--encre); border-radius: 50%; background: none; color: var(--encre); cursor: pointer; transition: background .2s, color .2s }
 .ex:hover { background: var(--encre); color: var(--blanc) }

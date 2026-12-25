@@ -184,7 +184,7 @@ export class Site {
     e.preventDefault(); e.stopPropagation();
     if (this.leave) return;
     this.vers(a.getAttribute('data-vers'));
-    this.wave(a, e, a.getAttribute('data-fond') || '#26101C');
+    this.wave(a, e, a.getAttribute('data-fond') || '#0E0E10');
   }
   /* Changement de page : trois ondes partent du lien clique, la derniere a la couleur de la page suivante. */
   wave(a, e, color) {
@@ -194,7 +194,7 @@ export class Site {
     const k = b.width / (this.w3.offsetWidth || 1) || 1;
     const x = ((e.clientX || r.left + r.width / 2) - b.left) / k, y = ((e.clientY || r.top + r.height / 2) - b.top) / k;
     const R = Math.hypot(Math.max(x, this.w3.offsetWidth - x), Math.max(y, this.w3.offsetHeight - y)) + 20;
-    const autres = ['#8FD3CC', '#E88BA6', '#F6DBC0'].filter((c) => c.toLowerCase() !== color.toLowerCase());
+    const autres = ['#2FB9B6', '#9EAEFF', '#F0EDE6'].filter((c) => c.toLowerCase() !== color.toLowerCase());
     this.w1.style.background = autres[0]; this.w2.style.background = autres[1];
     this.w3.style.background = color;
     w.forEach((el, i) => el.animate([{ clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(${R}px at ${x}px ${y}px)` }], { duration: 500, delay: i * 80, easing: 'cubic-bezier(.6,.02,.25,1)', fill: 'both' }));

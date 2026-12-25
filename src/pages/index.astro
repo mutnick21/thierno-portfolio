@@ -25,13 +25,13 @@ const trace = 'M-90 250 L215 250 C280 250 270 200 335 200 L480 200 C545 200 540 
       </div>
       <div class="arc">
         <svg data-zoom aria-hidden="true" viewBox="0 0 460 460" preserveAspectRatio="none" class="arc-ondes">
-          <circle cx="230" cy="230" r="284" fill="none" stroke="#FFF6EE" stroke-width="1.6" opacity="0.5" />
-          <circle cx="230" cy="230" r="340" fill="none" stroke="#FFF6EE" stroke-width="1.6" opacity="0.32" />
-          <circle cx="230" cy="230" r="400" fill="none" stroke="#FFF6EE" stroke-width="1.6" opacity="0.18" class="d" />
-          <circle cx="204" cy="252" r="230" fill="#E88BA6" />
-          <g class="or1"><circle cx="404.8" cy="6.2" r="25" fill="#8FD3CC" /></g>
-          <g class="or2"><circle cx="-85.2" cy="357.4" r="13" fill="#F6DBC0" /></g>
-          <g class="or3 d"><circle cx="-16.3" cy="-85.2" r="8" fill="#E88BA6" /></g>
+          <circle cx="230" cy="230" r="284" fill="none" stroke="#F3F3F6" stroke-width="1.6" opacity="0.5" />
+          <circle cx="230" cy="230" r="340" fill="none" stroke="#F3F3F6" stroke-width="1.6" opacity="0.32" />
+          <circle cx="230" cy="230" r="400" fill="none" stroke="#F3F3F6" stroke-width="1.6" opacity="0.18" class="d" />
+          <circle cx="204" cy="252" r="230" fill="#9EAEFF" />
+          <g class="or1"><circle cx="404.8" cy="6.2" r="25" fill="#2FB9B6" /></g>
+          <g class="or2"><circle cx="-85.2" cy="357.4" r="13" fill="#F0EDE6" /></g>
+          <g class="or3 d"><circle cx="-16.3" cy="-85.2" r="8" fill="#9EAEFF" /></g>
         </svg>
         <div data-zoom class="arc-photo">
           <Image src={portrait} alt="Portrait de Thierno Abdoulaye Sall" widths={[280, 460, 920]} sizes="(max-width: 760px) 70vw, 460px" loading="eager" fetchpriority="high" />
@@ -40,7 +40,7 @@ const trace = 'M-90 250 L215 250 C280 250 270 200 335 200 L480 200 C545 200 540 
     </div>
   </section>
 
-  <a id="projets" class="fe lien-feuille marges feuille-lien feuille-peche" href="/projets/" data-fond="#26101C">
+  <a id="projets" class="fe lien-feuille marges feuille-lien feuille-peche" href="/projets/" data-fond="#0E0E10">
     <h2 class="titre grand">Voir tous les projets</h2>
     <span class="hg">
       {projets.map((p) => (
@@ -49,7 +49,7 @@ const trace = 'M-90 250 L215 250 C280 250 270 200 335 200 L480 200 C545 200 540 
     </span>
   </a>
 
-  <a id="terrain" class="fe lien-feuille marges feuille-lien feuille-turquoise" href="/experiences/" data-fond="#26101C">
+  <a id="terrain" class="fe lien-feuille marges feuille-lien feuille-turquoise" href="/experiences/" data-fond="#0E0E10">
     <h2 class="titre grand">Expériences</h2>
     <span class="hg ht">
       <span class="lig hc"><svg class="hp hs" aria-hidden="true" viewBox="0 0 56 56" style="--c: var(--peche)" set:html={iconeFortiweb} /><span>{stage.nom}</span><span class="hy">{stage.resume}</span></span>
@@ -67,7 +67,7 @@ const trace = 'M-90 250 L215 250 C280 250 270 200 335 200 L480 200 C545 200 540 
     <h2 class="titre grand">Parcours</h2>
     <div class="d parcours-trace">
       <svg data-trace aria-hidden="true" viewBox="0 0 1440 290" preserveAspectRatio="none">
-        <path d={trace} fill="none" stroke="#F6DBC0" stroke-width="26" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+        <path d={trace} fill="none" stroke="#F0EDE6" stroke-width="26" stroke-linecap="round" vector-effect="non-scaling-stroke" />
         <path d={trace} fill="none" stroke="rgba(255,255,255,.38)" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke" transform="translate(0,-4)" />
       </svg>
     </div>
@@ -161,7 +161,7 @@ const trace = 'M-90 250 L215 250 C280 250 270 200 335 200 L480 200 C545 200 540 
       return {
         navRef: this.navRef, v1: this.v1, v2: this.v2, v3: this.v3,
         cur: { accueil: on('accueil'), projets: undefined, terrain: undefined, parcours: on('parcours'), certif: undefined },
-        cable: { parcours: '#E88BA6', terrain: '#8FD3CC' }[s] || '#F6DBC0',
+        cable: { parcours: '#9EAEFF', terrain: '#2FB9B6' }[s] || '#F0EDE6',
       };
     }
   }
