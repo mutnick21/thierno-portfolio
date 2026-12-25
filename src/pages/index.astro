@@ -5,7 +5,11 @@ import portrait from '../assets/portrait.png';
 import { projets } from '../data/projets';
 import { clubs, stage } from '../data/experiences';
 import { parcours } from '../data/parcours';
-import { site, socials, mailtoHref, cv } from '../data/site';
+import Fleche from '../components/Fleche.astro';
+import { site, socials, mailtoHref, cv, cvPdf } from '../data/site';
+
+/* l'adresse affichée, sans https:// ni www. */
+const court = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '');
 
 const iconeFortiweb = projets.find((p) => p.id === 'fortiweb')!.icone;
 const trace = 'M-90 250 L215 250 C280 250 270 200 335 200 L480 200 C545 200 540 150 605 150 L750 150 C815 150 810 95 875 95 L1020 95 C1085 95 1080 40 1145 40 L1540 40';
@@ -21,6 +25,7 @@ const trace = 'M-90 250 L215 250 C280 250 270 200 335 200 L480 200 C545 200 540 
         <div data-in class="accueil-boutons">
           <a class="bt accueil-b1" href="/projets/">Voir mes projets</a>
           <a class="bt accueil-b2" href="#contact">M’écrire</a>
+          <a class="accueil-cv" href={cvPdf.href} target="_blank" rel="noopener" data-astro-prefetch="false">Télécharger le CV<span class="sr"> ({cvPdf.poids}, nouvel onglet)</span></a>
         </div>
       </div>
       <div class="arc">
@@ -83,14 +88,26 @@ const trace = 'M-90 250 L215 250 C280 250 270 200 335 200 L480 200 C545 200 540 
   </section>
 
   <section id="contact" class="fe marges contact">
-    <h2 class="titre contact-titre">Construisons la suite.</h2>
-    <div class="contact-ligne">
-      <a class="bt contact-bt" href={mailtoHref}>M’écrire</a>
-      <span class="contact-texte">Un projet, une collaboration ou une question sur les réseaux : {site.email}</span>
+    <div class="contact-grille">
+      <div>
+        <p class="contact-sur">Contact</p>
+        <h2 class="titre contact-titre">Construisons la suite.</h2>
+        <p class="contact-texte">Un projet, une collaboration ou une question sur les réseaux&nbsp;?</p>
+        <div class="contact-boutons">
+          <a class="bt contact-bt" href={mailtoHref}>M’écrire <Fleche /></a>
+          <a class="bt contact-cv" href={cvPdf.href} target="_blank" rel="noopener" data-astro-prefetch="false">Télécharger le CV<span class="sr"> ({cvPdf.poids}, nouvel onglet)</span></a>
+        </div>
+      </div>
+      <ul class="canaux" aria-label="Me joindre">
+        <li><a href={mailtoHref}><span class="canal">E-mail</span> <span class="valeur">{site.email}</span><Fleche /></a></li>
+        <li><a class="ext" href={socials.linkedin} target="_blank" rel="noopener"><span class="canal">LinkedIn</span> <span class="valeur">{site.name}</span><Fleche /><span class="sr"> (nouvel onglet)</span></a></li>
+        <li><a class="ext" href={socials.github} target="_blank" rel="noopener"><span class="canal">GitHub</span> <span class="valeur">{court(socials.github)}</span><Fleche /><span class="sr"> (nouvel onglet)</span></a></li>
+        <li><a class="ext" href={cvPdf.href} target="_blank" rel="noopener" data-astro-prefetch="false"><span class="canal">CV</span> <span class="valeur">{cvPdf.poids}</span><Fleche /><span class="sr"> (nouvel onglet)</span></a></li>
+      </ul>
     </div>
     <footer class="pied">
-      <span class="pied-liens"><a href={socials.linkedin}>LinkedIn</a><a href={socials.github}>GitHub</a></span>
       <span>{site.name}, Dakar, 2026</span>
+      <a href="#accueil">Haut de page</a>
     </footer>
   </section>
 </Layout>
@@ -125,15 +142,34 @@ const trace = 'M-90 250 L215 250 C280 250 270 200 335 200 L480 200 C545 200 540 
   .pn { margin: 6px 0; font-size: var(--t-3); font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; line-height: 1.04 }
   .pa-det { color: var(--gris) }
 
-  .contact { position: relative; background: var(--peche); color: var(--encre); padding-top: clamp(56px, 7vw, 112px); padding-bottom: 32px; overflow: hidden }
+  .contact { position: relative; background: var(--peche); color: var(--encre); padding-top: clamp(64px, 7vw, 112px); padding-bottom: 28px; overflow: hidden }
+  .contact-grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px clamp(40px, 7vw, 128px); align-items: end }
+  .contact-sur { margin: 0 0 18px; font-size: var(--t-petit); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #55555D }
   .contact-titre { font-size: var(--t-1); text-wrap: balance; font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; line-height: 1.04 }
-  .contact-ligne { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; margin-top: 36px }
-  .contact-bt { background: var(--encre); color: var(--peche); min-height: 64px; padding: 0 38px; border-radius: 32px; font-size: 16px}
-  .contact-texte { font-size: var(--t-lead) }
-  .pied { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; margin-top: clamp(56px, 7vw, 104px); padding-top: 20px; border-top: 2px solid var(--encre) }
-  .pied-liens { display: flex; gap: 24px; font-weight: 700 }
-  .pied-liens a { min-height: 44px; display: inline-flex; align-items: center }
-  .pied span:last-child { align-self: center }
+  .contact-texte { margin: 20px 0 32px; font-size: var(--t-lead); max-width: 26em }
+  .contact-boutons { display: flex; flex-wrap: wrap; gap: 12px }
+  .contact-bt { gap: 10px; background: var(--encre); color: var(--peche) }
+  .contact-bt:hover :global(.fl) { transform: translateX(4px) }
+  .contact-cv { color: var(--encre); box-shadow: inset 0 0 0 1.5px var(--encre); transition: background .2s, color .2s }
+  .contact-cv:hover { background: var(--encre); color: var(--peche) }
+
+  /* les quatre façons de me joindre, une par ligne */
+  .canaux { list-style: none; margin: 0; padding: 0; border-top: 1px solid #12121533 }
+  .canaux li { border-bottom: 1px solid #12121533 }
+  .canaux a { display: grid; grid-template-columns: 6.5em minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; min-height: 68px; padding: 10px 0; box-sizing: border-box; text-decoration: none; color: var(--encre) }
+  .canal { font-size: var(--t-petit); font-weight: 600; letter-spacing: .04em; color: #55555D }
+  .valeur { font-family: var(--serif); font-size: var(--t-3); line-height: 1.15; overflow-wrap: anywhere; transition: transform .35s var(--ease) }
+  .canaux :global(.fl) { width: 20px; height: 20px }
+  .canaux .ext :global(.fl) { transform: rotate(-45deg) }
+  .canaux a:hover .valeur { transform: translateX(6px) }
+  .canaux a:hover :global(.fl) { transform: translateX(4px) }
+  .canaux .ext:hover :global(.fl) { transform: rotate(-45deg) translate(3px, 0) }
+
+  .pied { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 32px; margin-top: clamp(64px, 7vw, 112px); padding-top: 8px; border-top: 1px solid #12121533; font-size: var(--t-petit) }
+  .pied a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 600 }
+  @media (max-width: 900px) { .contact-grille { grid-template-columns: minmax(0, 1fr) } }
+  @media (max-width: 560px) { .canaux a { grid-template-columns: minmax(0, 1fr) auto } .canal { grid-column: 1 / -1 } }
+  .accueil-cv { align-self: center; margin-left: 8px; min-height: 44px; display: inline-flex; align-items: center; font-size: 15px; font-weight: 600; color: var(--blanc); text-underline-offset: 5px }
   #contact a:focus-visible { outline-color: var(--encre) }
 
 </style>

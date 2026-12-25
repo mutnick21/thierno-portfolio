@@ -14,6 +14,9 @@ export const socials = {
   github: 'https://github.com/mutnick21',
 } as const;
 
+/* le CV, déjà proposé par l'ancien site (public/cv.pdf) */
+export const cvPdf = { href: '/cv.pdf', poids: 'PDF, 52 Ko' } as const;
+
 export const mailtoHref = `mailto:${site.email}`;
 
 /* Les cinq couleurs de la maquette. Le CSS passe par les variables
