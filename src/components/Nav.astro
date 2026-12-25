@@ -1,137 +1,46 @@
 ---
-import { nav, site } from '../data/site';
+/* Le menu-câble. Toutes les rubriques restent visibles à toutes les tailles
+   (sur deux lignes sur téléphone), sans bouton « Menu ».
+   Sur l'accueil, Accueil, Parcours et Contact sont des ancres, et la
+   rubrique ouverte suit le défilement (data-bind, voir src/scripts/site.js).
+   Ailleurs, elles ramènent à l'accueil et data-vers retient la partie à
+   ouvrir à l'arrivée. */
+export type Rubrique = 'accueil' | 'projets' | 'experiences' | 'certifications' | 'aucune';
 
-const norm = (p: string) => (p.endsWith('/') ? p : p + '/');
-const current = norm(Astro.url.pathname);
-const isActive = (href: string) => norm(href) === current;
+interface Props {
+  page: Rubrique;
+  cable?: string;
+}
+
+const { page, cable = 'var(--peche)' } = Astro.props;
+const accueil = page === 'accueil';
+
+type Lien = { cle: string; texte: string; href: string; vers?: string; bind?: string };
+const liens: Lien[] = [
+  { cle: 'accueil', texte: 'Accueil', href: accueil ? '#accueil' : '/', vers: 'accueil', bind: 'accueil' },
+  { cle: 'projets', texte: 'Projets', href: '/projets/', bind: 'projets' },
+  { cle: 'experiences', texte: 'Expériences', href: '/experiences/', bind: 'terrain' },
+  { cle: 'parcours', texte: 'Parcours', href: accueil ? '#parcours' : '/#parcours', vers: 'parcours', bind: 'parcours' },
+  { cle: 'certifications', texte: 'Certifications', href: '/certifications/', bind: 'certif' },
+];
+const courant = (cle: string) => (cle === page ? 'page' : undefined);
 ---
-<header id="nav" class="fixed top-0 inset-x-0 z-50 transition-[background-color,border-color] duration-300 border-b border-transparent">
-  <nav aria-label="Navigation principale" class="container-page h-16 md:h-[4.5rem] flex items-center justify-between">
-    <!-- nom accessible = texte visible (WCAG 2.5.3) ; sur mobile le nom
-         reste lu par les lecteurs d'écran même s'il est masqué -->
-    <a href="/" class="group flex items-center gap-3 rounded-full">
-      <span aria-hidden="true" class="w-9 h-9 rounded-full grid place-items-center border border-peach-200/35 bg-plum-900 font-display font-bold text-[13px] text-peach-200 tracking-tight transition-colors group-hover:border-peach-200">TS</span>
-      <span class="sr-only sm:not-sr-only font-display font-semibold text-[15px] text-cream-100 tracking-tight">{site.shortName}</span>
-    </a>
-
-    <ul class="hidden md:flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.15em]">
-      {nav.slice(1).map((l) => (
-        <li>
-          <a
-            href={l.href}
-            aria-current={isActive(l.href) ? 'page' : undefined}
-            class:list={['nav-link px-3.5 py-2 rounded-full transition-colors', isActive(l.href) ? 'text-peach-200' : 'text-lilac-300 hover:text-cream-100']}
-          >{l.label}</a>
-        </li>
-      ))}
-      <li class="ml-3">
-        <a href={site.cv} download class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-plum-700 text-cream-100 hover:border-peach-200 hover:text-peach-200 transition-colors">
-          CV <span aria-hidden="true">↓</span><span class="sr-only">(PDF)</span>
-        </a>
-      </li>
-    </ul>
-
-    <button
-      id="burger"
-      type="button"
-      aria-label="Ouvrir le menu"
-      aria-expanded="false"
-      aria-controls="menu"
-      class="md:hidden w-11 h-11 -mr-2 grid place-items-center rounded-full"
-    >
-      <span aria-hidden="true" class="flex flex-col gap-[5px]">
-        <span class="block w-5 h-[1.5px] bg-cream-100"></span>
-        <span class="block w-5 h-[1.5px] bg-cream-100"></span>
-        <span class="block w-3.5 h-[1.5px] bg-cream-100 self-end"></span>
-      </span>
-    </button>
+<header data-ref="navRef" class="nv" style={`--c: ${cable}`} data-bind={accueil ? '--c:cable' : undefined}>
+  <nav aria-label="Principale">
+    {liens.map((l, i) => (
+      <Fragment>
+        <a
+          class="ni"
+          href={l.href}
+          aria-current={courant(l.cle)}
+          data-vers={!accueil && l.vers ? l.vers : undefined}
+          data-bind={accueil ? `aria-current:cur.${l.bind}` : undefined}
+        ><span class="nf l" aria-hidden="true"></span><span class="na" aria-hidden="true"></span><span class="nf r" aria-hidden="true"></span><span>{l.texte}</span></a>
+        {i === 2 && <Fragment><span class="nb" aria-hidden="true"></span><span class="nk" aria-hidden="true"></span></Fragment>}
+      </Fragment>
+    ))}
+    <span class="nl" aria-hidden="true"></span>
+    <svg class="ns" aria-hidden="true" viewBox="0 0 64 80" preserveAspectRatio="none"><path d="M0 76.5 C36 76.5 26 41 64 41" fill="none" stroke="currentColor" stroke-width="7" vector-effect="non-scaling-stroke" /></svg>
+    <a class="nc" href={accueil ? '#contact' : '/#contact'} data-vers={accueil ? undefined : 'contact'}>Contact</a>
   </nav>
 </header>
-
-<!-- <dialog> modal : piège du focus, touche Échap et inertie du reste de la
-     page fournis par le navigateur, sans code à maintenir -->
-<dialog id="menu" aria-label="Menu" class="menu-panel md:hidden">
-  <!-- ce conteneur couvre tout le panneau : un clic dont la cible est le
-       <dialog> lui-même vient donc forcément du fond -->
-  <div class="flex flex-col h-full">
-  <div class="flex items-center justify-between h-16 px-6">
-    <span class="font-display font-semibold text-cream-100">{site.shortName}</span>
-    <button id="menu-close" type="button" aria-label="Fermer le menu" class="w-11 h-11 -mr-2 grid place-items-center rounded-full text-cream-100 text-2xl leading-none">
-      <span aria-hidden="true">×</span>
-    </button>
-  </div>
-  <ul class="flex flex-col gap-1 px-6 pt-6">
-    {nav.map((l) => (
-      <li>
-        <a
-          href={l.href}
-          aria-current={isActive(l.href) ? 'page' : undefined}
-          class:list={['block py-3 font-display text-3xl font-semibold tracking-tight transition-colors', isActive(l.href) ? 'text-peach-200' : 'text-cream-100 hover:text-peach-200']}
-        >{l.label}</a>
-      </li>
-    ))}
-  </ul>
-  <div class="px-6 pt-10 pb-8 mt-auto flex flex-col gap-3">
-    <a href={site.cv} download class="btn-primary w-full">Télécharger mon CV <span aria-hidden="true">↓</span></a>
-    <p class="font-mono text-[12px] text-lilac-400 text-center">{site.location}</p>
-  </div>
-  </div>
-</dialog>
-
-<style>
-  .menu-panel {
-    position: fixed;
-    inset: 0 0 0 auto;
-    margin: 0;
-    width: min(22rem, 88vw);
-    height: 100dvh;
-    max-height: none;
-    padding: 0;
-    border: 0;
-    border-left: 1px solid #502D55;
-    background: #201126;
-    color: inherit;
-    flex-direction: column;
-  }
-  .menu-panel[open] { display: flex; animation: menu-in .32s cubic-bezier(.22,1,.36,1); }
-  .menu-panel::backdrop { background: rgb(22 11 24 / .7); backdrop-filter: blur(4px); }
-  @keyframes menu-in { from { transform: translateX(100%); } }
-
-  .nav-link[aria-current='page'] { background: rgb(246 219 192 / .08); }
-
-  @media (prefers-reduced-motion: reduce) {
-    .menu-panel[open] { animation: none; }
-  }
-</style>
-
-<script>
-  const header = document.getElementById('nav');
-  const onScroll = () => {
-    const on = window.scrollY > 24;
-    header?.classList.toggle('bg-plum-950/90', on);
-    header?.classList.toggle('backdrop-blur-md', on);
-    header?.classList.toggle('border-plum-800', on);
-    header?.classList.toggle('border-transparent', !on);
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  const burger = document.getElementById('burger');
-  const menu = document.getElementById('menu') as HTMLDialogElement | null;
-  const closeBtn = document.getElementById('menu-close');
-
-  const setExpanded = (v: boolean) => burger?.setAttribute('aria-expanded', String(v));
-
-  burger?.addEventListener('click', () => {
-    if (!menu) return;
-    menu.showModal();
-    setExpanded(true);
-  });
-  closeBtn?.addEventListener('click', () => menu?.close());
-  // le dialog se ferme aussi par Échap : l'événement close couvre les deux cas
-  menu?.addEventListener('close', () => { setExpanded(false); burger?.focus(); });
-  // un clic sur le fond (hors du panneau) ferme le menu
-  menu?.addEventListener('click', (e) => { if (e.target === menu) menu.close(); });
-  // passage en desktop avec le menu ouvert : on le referme
-  matchMedia('(min-width: 768px)').addEventListener('change', (e) => { if (e.matches && menu?.open) menu.close(); });
-</script>

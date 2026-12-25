@@ -1,28 +1,22 @@
 ---
-import '../styles/global.css';
-import '@fontsource-variable/bricolage-grotesque';
-import { getImage } from 'astro:assets';
-import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
-import portrait from '../assets/portrait.png';
+import '@fontsource-variable/bricolage-grotesque/standard.css';
+import '../styles/site.css';
+import Nav, { type Rubrique } from '../components/Nav.astro';
 import { site, socials } from '../data/site';
 
 interface Props {
-  title?: string;
+  title: string;
   description?: string;
+  page: Rubrique;
+  cable?: string;
 }
 
-const {
-  title = `${site.name} — ${site.role}`,
-  description = site.description,
-} = Astro.props;
+const { title, description = site.description, page, cable } = Astro.props;
 
-/* canonical, og:url et og:image exigent une URL absolue : ils ne sont émis
-   que si `site` est renseigné dans astro.config.mjs */
+/* canonical, og:url et og:image exigent une URL absolue (site, dans
+   astro.config.mjs) */
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
-const ogImage = Astro.site
-  ? new URL((await getImage({ src: portrait, width: 1200, height: 1200, format: 'jpg', quality: 80 })).src, Astro.site).href
-  : undefined;
+const ogImage = Astro.site ? new URL('/og.png', Astro.site).href : '/og.png';
 
 /* données structurées : JSON pur, non exécuté, donc compatible avec le CSP */
 const jsonLd = JSON.stringify({
@@ -33,18 +27,18 @@ const jsonLd = JSON.stringify({
   email: `mailto:${site.email}`,
   address: { '@type': 'PostalAddress', addressLocality: 'Dakar', addressCountry: 'SN' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'École Supérieure Polytechnique, UCAD' },
-  sameAs: socials.map((s) => s.href),
-  ...(canonical ? { url: new URL('/', Astro.site).href } : {}),
+  sameAs: [socials.linkedin, socials.github],
+  ...(Astro.site ? { url: new URL('/', Astro.site).href } : {}),
 });
 ---
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#160B18" />
+    <meta name="theme-color" content="#26101C" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {canonical && <link rel="canonical" href={canonical} />}
 
@@ -54,39 +48,22 @@ const jsonLd = JSON.stringify({
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {canonical && <meta property="og:url" content={canonical} />}
-    {ogImage && <meta property="og:image" content={ogImage} />}
-    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name}, ${site.role}`} />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <script type="application/ld+json" set:html={jsonLd} />
   </head>
-  <body class="min-h-screen flex flex-col">
-    <a href="#contenu" class="skip-link">Aller au contenu</a>
-
-    <!-- décor de fond, purement visuel -->
-    <div class="bg-layers" aria-hidden="true">
-      <div class="bg-grain"></div>
+  <body>
+    <a class="evite" href="#contenu">Aller au contenu</a>
+    <div class="racine">
+      <Nav page={page} cable={cable} />
+      <div class="ondes" aria-hidden="true"><div class="onde" data-ref="v1"></div><div class="onde" data-ref="v2"></div><div class="onde" data-ref="v3"></div></div>
+      <main id="contenu" tabindex="-1">
+        <slot />
+      </main>
     </div>
-
-    <Nav />
-    <main id="contenu" class="flex-1" tabindex="-1">
-      <slot />
-    </main>
-    <Footer />
-    <script>
-      const els = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((e) => {
-              if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-            });
-          },
-          { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
-        );
-        els.forEach((el) => io.observe(el));
-      } else {
-        els.forEach((el) => el.classList.add('in'));
-      }
-    </script>
   </body>
 </html>

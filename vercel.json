@@ -1,5 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/a-propos", "destination": "/#parcours", "permanent": true },
+    { "source": "/a-propos/", "destination": "/#parcours", "permanent": true },
+    { "source": "/contact", "destination": "/#contact", "permanent": true },
+    { "source": "/contact/", "destination": "/#contact", "permanent": true },
+    { "source": "/expertise", "destination": "/projets/", "permanent": true },
+    { "source": "/expertise/", "destination": "/projets/", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",

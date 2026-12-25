@@ -1,11 +1,20 @@
 import { defineConfig } from 'astro/config';
 
-// Tailwind passe par PostCSS (postcss.config.mjs), pas par @astrojs/tailwind :
-// cette intégration est dépréciée et plafonne à Astro 5, ce projet est en Astro 7.
 export default defineConfig({
+  // adresse publique (celle du dépôt GitHub) : sert aux liens canoniques et
+  // à l'image de partage, qui exigent des URL absolues
+  site: 'https://thierno-portfolio-rho.vercel.app',
+  trailingSlash: 'ignore',
+  // anciennes adresses du site : en ligne, vercel.json renvoie une vraie
+  // redirection 308 ; ces pages servent de filet en local et ailleurs
+  redirects: {
+    '/a-propos': '/#parcours',
+    '/contact': '/#contact',
+    '/expertise': '/projets/',
+  },
   build: {
-    // le CSS reste inline : une requête de moins, et le CSP doit de toute façon
-    // tolérer les styles inline à cause des attributs style= porteurs de --accent
+    // le CSS reste inline : une requête de moins, et le CSP tolère déjà les
+    // styles inline (attributs style= de la maquette)
     inlineStylesheets: 'always',
   },
   vite: {
