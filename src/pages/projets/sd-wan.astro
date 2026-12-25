@@ -1,0 +1,329 @@
+---
+/* SD-WAN Fortinet : le projet expliqué en cinq étapes animées.
+   Tout le contenu vient du rapport (public/rapports/sd-wan.pdf) : topologie
+   GNS3, tunnel IPsec FortiGate ↔ R1, VRF sur R2, Internet direct avec NAT,
+   zone SD-WAN et sondes SLA. Ni adresse IP ni mot de passe du rapport ici.
+
+   Le schéma est un SVG : les paquets bougent en SMIL (animateMotion), le
+   reste en CSS. Avec « moins d'animations », chaque étape reste un schéma
+   fixe et lisible. */
+import Layout from '../../layouts/Layout.astro';
+import AppelContact from '../../components/AppelContact.astro';
+import Fleche from '../../components/Fleche.astro';
+
+const rapport = '/rapports/sd-wan.pdf';
+/* le texte de la vidéo (video/sd-wan/scene.js), pour qui ne peut pas la regarder */
+const texteVideo = [
+  'Mise en place d’un SD-WAN avec Fortinet : un projet réalisé à l’ESP, en groupe de quatre.',
+  'Dans un WAN classique, basé sur MPLS, tout le trafic des agences passe par le siège : les e-mails, les fichiers, et même l’accès à Internet.',
+  'Le siège devient un point unique de défaillance. S’il tombe, tout tombe.',
+  'Le SD-WAN change cette logique. Chaque site peut utiliser plusieurs liens, et accéder directement à Internet et aux applications cloud.',
+  'Il mesure en temps réel la latence, la gigue et les pertes de chaque lien, puis envoie chaque flux sur le meilleur chemin.',
+  'Pour le mettre en pratique, nous avons construit une maquette dans GNS3 : un FortiGate au centre du réseau, sous FortiOS 7.4, et deux routeurs Cisco.',
+  'Le FortiGate joue plusieurs rôles. D’abord, serveur DHCP : les postes du réseau local reçoivent leur adresse automatiquement.',
+  'Entre le FortiGate et le routeur R1, nous avons monté un tunnel IPsec : les données traversent le réseau chiffrées.',
+  'Le test est concluant : PC3 joint PC1 à travers le tunnel.',
+  'Sur le routeur R2, un VRF isole un deuxième environnement, avec sa propre table de routage.',
+  'Là aussi, le test passe : PC2 joint PC3 depuis le VRF.',
+  'Vers Internet, le trafic sort directement par le FortiGate. Le NAT remplace l’adresse privée du poste par l’adresse publique du lien.',
+  'Les liens Internet et IPsec sont ensuite réunis dans une zone SD-WAN.',
+  'Des sondes SLA doivent mesurer la qualité de chaque lien : leur configuration est lancée.',
+  'Bilan : le tunnel et le VRF fonctionnent. L’optimisation des règles SD-WAN et les tests avancés de bascule restent à terminer.',
+  'Le rapport complet est disponible sur le site.',
+];
+const etapes = [
+  { titre: 'Le centre', texte: 'Un FortiGate au centre du réseau, simulé dans GNS3.' },
+  { titre: 'Le réseau local', texte: 'Les postes du réseau local reçoivent leur adresse automatiquement (DHCP).' },
+  { titre: 'Le tunnel IPsec', texte: 'Les deux réseaux communiquent par un tunnel chiffré.' },
+  { titre: 'Le VRF', texte: 'Un VRF isole un environnement, avec sa propre table de routage.' },
+  { titre: 'La zone SD-WAN', texte: 'Les liens sont réunis dans une zone SD-WAN et surveillés par des sondes SLA.' },
+];
+const fiche = [
+  { t: 'Équipement central', d: 'FortiGate sous FortiOS 7.4, simulé dans GNS3, avec deux routeurs Cisco' },
+  { t: 'Les trois liens', d: 'Un tunnel IPsec vers le routeur R1, un VRF sur le routeur R2, un accès Internet direct avec NAT' },
+  { t: 'Tests réussis', d: 'Ping de PC3 vers PC1 à travers le tunnel IPsec, ping de PC2 vers PC3 depuis le VRF' },
+  { t: 'Encore en cours', d: 'Optimisation des règles SD-WAN, tests avancés de bascule automatique' },
+];
+/* tracés du schéma (viewBox 760 × 460) */
+const t = {
+  lan: 'M118 230 H236',
+  inet: 'M364 206 C430 150 470 74 516 74',
+  ipsec: 'M364 230 H500',
+  r1: 'M584 230 H650',
+  vrf: 'M364 254 C430 310 460 390 500 390',
+  r2: 'M584 390 H650',
+};
+---
+<Layout title="SD-WAN Fortinet · Thierno Abdoulaye Sall" description="Mise en place d’un SD-WAN avec Fortinet : FortiGate, tunnel IPsec, VRF et Internet direct, expliqués en cinq étapes animées." page="projets">
+  <section class="marges sd-tete">
+    <a class="sd-retour" href="/projets/#sd-wan" data-in><span class="sd-rf"><Fleche /></span>Tous les projets</a>
+    <h1 class="titre sd-h1" data-in>SD-WAN Fortinet</h1>
+    <p class="sd-accroche" data-in>Trois liens, une seule zone SD-WAN.</p>
+    <p class="sd-meta" data-in>Projet en groupe de quatre, 2025–2026 · FortiGate, routeurs Cisco, GNS3</p>
+    <div class="sd-boutons" data-in>
+      <a class="bt sd-b1" href={rapport} target="_blank" rel="noopener" data-astro-prefetch="false">Lire le rapport<span class="sr"> (PDF, nouvel onglet)</span></a>
+      <a class="bt sd-b2" href="#etapes">Voir les étapes</a>
+    </div>
+    <div id="video" class="sd-video" data-in>
+      <video controls preload="none" playsinline poster="/videos/sd-wan.jpg" width="1920" height="1080" aria-describedby="sd-texte-video">
+        <source src="/videos/sd-wan.mp4" type="video/mp4" />
+      </video>
+      <details class="sd-texte">
+        <summary>Lire le texte de la vidéo</summary>
+        <ol id="sd-texte-video">{texteVideo.map((l) => <li>{l}</li>)}</ol>
+      </details>
+    </div>
+  </section>
+
+  <section id="etapes" class="fe marges sd-anim">
+    <h2 class="titre sd-h2">Le projet en cinq étapes</h2>
+    <div class="sd-grille">
+      <div class="sd-carte">
+        <svg class="sd" data-etape="1" data-bind="data-etape:et.n aria-label:et.label" data-ref="et.ref" role="img" aria-label={`Étape 1 : ${etapes[0].texte}`} viewBox="0 0 760 460">
+          <!-- liens -->
+          <g class="liens" fill="none" stroke-linecap="round">
+            <path class="b-lan trace" d={t.lan} pathLength="1" style="--d: 0s" />
+            <path class="b-inet trace" d={t.inet} pathLength="1" style="--d: .12s" />
+            <path class="b-ipsec trace" d={t.ipsec} pathLength="1" style="--d: .24s" />
+            <path class="b-ipsec trace" d={t.r1} pathLength="1" style="--d: .36s" />
+            <path class="b-vrf trace" d={t.vrf} pathLength="1" style="--d: .48s" />
+            <path class="b-vrf trace" d={t.r2} pathLength="1" style="--d: .6s" />
+          </g>
+
+          <!-- étape 3 : le tunnel -->
+          <g class="e e3">
+            <path class="tube" d={t.ipsec} />
+            <g class="pil" transform="translate(432 270)"><rect x="-76" y="-16" width="152" height="32" rx="16" /><text y="6">Tunnel chiffré</text></g>
+          </g>
+          <!-- étape 4 : le VRF -->
+          <g class="e e4">
+            <rect class="plan" x="484" y="342" width="268" height="100" rx="24" pathLength="1" />
+            <text class="plan-t" x="618" y="330">VRF : table de routage séparée</text>
+          </g>
+          <!-- étape 5 : la zone SD-WAN -->
+          <g class="e e5">
+            <rect class="zone" x="374" y="50" width="122" height="208" rx="24" pathLength="1" />
+            <text class="zone-t" x="435" y="38">Zone SD-WAN</text>
+            <g class="pil pil-nat" transform="translate(300 120)"><rect x="-30" y="-16" width="60" height="32" rx="16" /><text y="6">NAT</text></g>
+            <path class="nat-l" d="M330 120 C360 120 380 140 402 150" />
+          </g>
+
+          <!-- paquets (sous les équipements : ils passent derrière les boîtes) -->
+          <g class="e e2">
+            <g class="mv"><circle r="9" class="pq pq-a" /><animateMotion dur="3s" repeatCount="indefinite" path="M70 230 H300" keyPoints="0;1;1" keyTimes="0;.4;1" calcMode="linear" /><animate attributeName="opacity" dur="3s" repeatCount="indefinite" values="1;0" keyTimes="0;.42" calcMode="discrete" /></g>
+            <g class="mv"><circle r="9" class="pq pq-b" /><animateMotion dur="3s" repeatCount="indefinite" path="M300 230 H70" keyPoints="0;0;1;1" keyTimes="0;.5;.9;1" calcMode="linear" /><animate attributeName="opacity" dur="3s" repeatCount="indefinite" values="0;1;0" keyTimes="0;.5;.92" calcMode="discrete" /></g>
+          </g>
+          <g class="e e3">
+            <g class="mv"><circle r="9" class="pq pq-a" /><animateMotion dur="4s" repeatCount="indefinite" path="M70 230 H694" keyPoints="0;1;1" keyTimes="0;.85;1" calcMode="linear" /></g>
+            <g class="mv">
+              <g class="env"><rect x="-19" y="-13" width="38" height="26" rx="7" /><path d="M-19 -9 L0 3 L19 -9" /></g>
+              <animateMotion dur="4s" repeatCount="indefinite" path="M364 230 H500" keyPoints="0;0;1;1" keyTimes="0;.4;.586;1" calcMode="linear" />
+              <animate attributeName="opacity" dur="4s" repeatCount="indefinite" values="0;1;0" keyTimes="0;.4;.59" calcMode="discrete" />
+            </g>
+          </g>
+          <g class="e e4">
+            <g class="mv"><circle r="9" class="pq pq-b" /><animateMotion dur="4s" repeatCount="indefinite" path="M694 390 H500 C460 390 430 310 364 254 L300 230 H70" keyPoints="0;1;1" keyTimes="0;.85;1" calcMode="linear" /></g>
+          </g>
+          <g class="e e5">
+            <g class="mv"><circle r="6" class="pq pq-b" /><animateMotion dur="1.8s" repeatCount="indefinite" path={`${t.inet} C470 74 430 150 364 206`} /></g>
+            <g class="mv"><circle r="6" class="pq pq-b" /><animateMotion dur="1.8s" begin=".6s" repeatCount="indefinite" path="M364 230 H500 H364" /></g>
+            <!-- moins d'animations : sondes fixes -->
+            <circle class="fx pq pq-b" r="6" cx="452" cy="128" /><circle class="fx pq pq-b" r="6" cx="432" cy="230" />
+          </g>
+          <!-- moins d'animations : étapes 2 à 4 en image fixe -->
+          <g class="e e2 fx"><circle r="9" class="pq pq-b" cx="177" cy="230" /></g>
+          <g class="e e3 fx"><g class="env" transform="translate(432 230)"><rect x="-19" y="-13" width="38" height="26" rx="7" /><path d="M-19 -9 L0 3 L19 -9" /></g></g>
+          <g class="e e4 fx"><circle r="9" class="pq pq-b" cx="420" cy="306" /></g>
+
+          <!-- équipements -->
+          <g class="b-lan"><rect class="nd" x="22" y="200" width="96" height="60" rx="14" /><text class="nt" x="70" y="236">PC3</text><text class="cap" x="70" y="288">Réseau local</text></g>
+          <g class="e e2"><g class="pil" transform="translate(70 176)"><rect x="-70" y="-16" width="140" height="32" rx="16" /><text y="6">Adresse reçue</text></g></g>
+          <g class="b-inet"><circle class="nd" cx="560" cy="74" r="44" /><text class="nt" x="560" y="80">Internet</text></g>
+          <g class="b-ipsec"><rect class="nd" x="500" y="200" width="84" height="60" rx="14" /><text class="nt" x="542" y="236">R1</text><rect class="nd" x="650" y="204" width="88" height="52" rx="14" /><text class="nt" x="694" y="236">PC1</text></g>
+          <g class="b-vrf"><rect class="nd" x="500" y="360" width="84" height="60" rx="14" /><text class="nt" x="542" y="396">R2</text><rect class="nd" x="650" y="364" width="88" height="52" rx="14" /><text class="nt" x="694" y="396">PC2</text></g>
+          <g class="e e5"><g class="pil pil-s" transform="translate(435 100)"><rect x="-28" y="-15" width="56" height="30" rx="15" /><text y="6">SLA</text></g><g class="pil pil-s" transform="translate(435 196)"><rect x="-28" y="-15" width="56" height="30" rx="15" /><text y="6">SLA</text></g></g>
+          <g class="fg"><circle class="onde" cx="300" cy="230" r="64" /><rect class="fg-r" x="236" y="166" width="128" height="128" rx="30" /><text class="fg-t" x="300" y="237">FortiGate</text></g>
+        </svg>
+        <div class="sd-pas">
+          <button type="button" class="sd-p" data-do="click:et.prec" data-bind="disabled:et.debut" disabled aria-label="Étape précédente"><span class="sd-rf"><Fleche /></span></button>
+          <p class="sd-n" aria-hidden="true"><span data-bind="data-n:et.n" data-n="1"></span> / 5</p>
+          <button type="button" class="sd-p" data-do="click:et.suiv" data-bind="disabled:et.fin" aria-label="Étape suivante"><Fleche /></button>
+        </div>
+      </div>
+      <ol class="sd-liste">
+        {etapes.map((e, k) => (
+          <li><button type="button" class="sd-e" data-on={k === 0 ? '1' : '0'} aria-pressed={k === 0 ? 'true' : 'false'} data-bind={`data-on:et.o${k} aria-pressed:et.a${k}`} data-do={`click:et.c${k}`}><span class="sd-k" aria-hidden="true">{k + 1}</span><span><span class="sd-t">{e.titre}</span><span class="sd-x">{e.texte}</span></span></button></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="fe marges sd-bref">
+    <h2 class="titre sd-h2">Le projet en bref</h2>
+    <dl class="sd-fiche">
+      {fiche.map((f) => <div><dt>{f.t}</dt><dd>{f.d}</dd></div>)}
+    </dl>
+    <a class="bt sd-b1 sd-lire" href={rapport} target="_blank" rel="noopener" data-astro-prefetch="false">Lire le rapport complet<span class="sr"> (PDF, 30 pages, nouvel onglet)</span></a>
+  </section>
+  <AppelContact />
+</Layout>
+
+<style>
+  .sd-tete { padding-top: clamp(20px, 2.4vw, 40px); padding-bottom: clamp(72px, 8vw, 128px); color: var(--blanc) }
+  .sd-retour { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--gris); font-size: var(--t-petit); font-weight: 600; text-decoration: none }
+  .sd-retour:hover { color: var(--blanc) }
+  .sd-rf { display: inline-flex; transform: rotate(180deg) }
+  .sd-rf :global(.fl) { width: 18px; height: 18px }
+  .sd-h1 { margin-top: clamp(16px, 2vw, 28px); font-size: var(--t-hero) }
+  .sd-accroche { margin: 14px 0 0; font-family: var(--serif); font-size: var(--t-2); line-height: 1.1; color: var(--peche) }
+  .sd-meta { margin: 18px 0 30px; font-size: var(--t-petit); color: var(--gris) }
+  .sd-boutons { display: flex; flex-wrap: wrap; gap: 12px }
+  .sd-b1 { background: var(--peche); color: var(--encre) }
+  .sd-b2 { color: var(--blanc); box-shadow: inset 0 0 0 2px var(--blanc) }
+  .sd-video { margin-top: clamp(40px, 5vw, 72px); scroll-margin-top: 96px }
+  .sd-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: clamp(18px, 2.4vw, 36px); background: #000 }
+  .sd-texte { margin-top: 16px; color: var(--gris); font-size: var(--t-petit) }
+  .sd-texte summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 600; color: var(--blanc) }
+  .sd-texte summary:focus-visible { outline: 3px solid var(--peche); outline-offset: 3px; border-radius: 6px }
+  .sd-texte ol { margin: 8px 0 0; padding-left: 1.4em; max-width: 52em; line-height: 1.5 }
+  .sd-texte li + li { margin-top: 6px }
+
+  .sd-anim { background: var(--peche); color: var(--encre); padding-top: clamp(52px, 5.4vw, 92px); padding-bottom: clamp(96px, 9vw, 144px) }
+  .sd-h2 { font-size: var(--t-2) }
+  .sd-grille { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 72px); align-items: center; margin-top: clamp(28px, 3.4vw, 56px) }
+  .sd-carte { background: var(--encre); border-radius: 40px; padding: clamp(14px, 2vw, 32px) clamp(10px, 1.6vw, 28px) 18px }
+
+  /* le schéma */
+  .sd { display: block; width: 100%; height: auto; font-family: var(--sans); overflow: visible }
+  .sd path, .sd rect, .sd circle, .sd g { transition: opacity .4s var(--ease), stroke .4s }
+  .liens path { stroke: #F0EDE6; stroke-width: 4 }
+  .b-ipsec.trace { stroke-width: 6 }
+  .b-vrf.trace { stroke-dasharray: 3 9 }
+  .nd { fill: #F0EDE6 }
+  .nt { fill: #121215; font-size: 17px; font-weight: 700; text-anchor: middle }
+  .cap { fill: #A1A1AA; font-size: 14px; font-weight: 600; text-anchor: middle }
+  .fg-r { fill: #9EAEFF }
+  .fg-t { fill: #121215; font-size: 20px; font-weight: 800; text-anchor: middle }
+  .onde { fill: none; stroke: #9EAEFF; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center }
+  .pil rect { fill: #B9C7A5 }
+  .pil text { fill: #121215; font-size: 14px; font-weight: 700; text-anchor: middle }
+  .pil-nat rect, .pil-s rect { fill: #9EAEFF }
+  .nat-l { fill: none; stroke: #9EAEFF; stroke-width: 2; stroke-dasharray: 2 5 }
+  .pq-a { fill: #9EAEFF }
+  .pq-b { fill: #B9C7A5 }
+  .env rect { fill: #9EAEFF; stroke: #121215; stroke-width: 2 }
+  .env path { fill: none; stroke: #121215; stroke-width: 2; stroke-linejoin: round }
+  .tube { fill: none; stroke: #9EAEFF; stroke-width: 30; stroke-linecap: round; opacity: .28 }
+  .plan { fill: #B9C7A514; stroke: #B9C7A5; stroke-width: 2; stroke-dasharray: 8 6 }
+  .plan-t { fill: #B9C7A5; font-size: 14px; font-weight: 700; text-anchor: middle }
+  .zone { fill: #9EAEFF12; stroke: #9EAEFF; stroke-width: 2; stroke-dasharray: 8 6 }
+  .zone-t { fill: #9EAEFF; font-size: 14px; font-weight: 700; text-anchor: middle }
+
+  /* chaque étape montre ses calques et estompe le reste */
+  .e { display: none }
+  .sd[data-etape="1"] .e1, .sd[data-etape="2"] .e2, .sd[data-etape="3"] .e3, .sd[data-etape="4"] .e4, .sd[data-etape="5"] .e5 { display: inline }
+  .fx { display: none !important }
+  .sd[data-etape="2"] :is(.b-inet, .b-ipsec, .b-vrf),
+  .sd[data-etape="3"] :is(.b-inet, .b-vrf),
+  .sd[data-etape="4"] :is(.b-inet, .b-ipsec),
+  .sd[data-etape="5"] .b-vrf { opacity: .2 }
+
+  /* animations d'entrée de chaque étape */
+  .sd[data-etape="1"] .trace { stroke-dasharray: 1; animation: trace .9s var(--ease) var(--d) backwards }
+  .sd[data-etape="1"] .b-vrf.trace { animation-name: trace-p }
+  .sd[data-etape="1"] .onde { animation: onde 2.4s 1s var(--ease) infinite }
+  .sd[data-etape="3"] .tube { animation: apparait .5s var(--ease) backwards }
+  .sd[data-etape="4"] .plan, .sd[data-etape="5"] .zone { animation: cadre 1s var(--ease) backwards }
+  .sd .pil, .plan-t, .zone-t, .nat-l { animation: apparait .5s .25s var(--ease) backwards }
+  @keyframes trace { from { stroke-dashoffset: 1 } }
+  @keyframes trace-p { from { opacity: 0 } }
+  @keyframes onde { 0% { opacity: .9; transform: scale(1) } 70%, 100% { opacity: 0; transform: scale(1.7) } }
+  @keyframes apparait { from { opacity: 0 } }
+  @keyframes cadre { from { opacity: 0; transform: scale(.96) } }
+  .plan, .zone { transform-box: fill-box; transform-origin: center }
+
+  .sd-pas { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 8px; color: var(--peche) }
+  .sd-p { display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #F0EDE61f; color: var(--peche); cursor: pointer; transition: background .2s, opacity .2s }
+  .sd-p:hover:not(:disabled) { background: #F0EDE63d }
+  .sd-p:disabled { opacity: .35; cursor: default }
+  .sd-p :global(.fl) { width: 20px; height: 20px }
+  .sd-p:focus-visible { outline: 3px solid var(--peche); outline-offset: 3px }
+  .sd-n { margin: 0; min-width: 4.5em; text-align: center; font-size: var(--t-petit); font-weight: 600; font-variant-numeric: tabular-nums }
+  .sd-n span::before { content: attr(data-n) }
+
+  .sd-liste { list-style: none; margin: 0; padding: 0 }
+  .sd-liste li { border-top: 2px solid var(--encre) }
+  .sd-liste li:last-child { border-bottom: 2px solid var(--encre) }
+  .sd-e { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 14px; width: 100%; padding: clamp(14px, 1.4vw, 22px) 8px clamp(14px, 1.4vw, 22px) 0; border: 0; background: none; color: var(--encre); font: inherit; text-align: left; cursor: pointer }
+  .sd-e > span:last-child { transition: transform .45s var(--ease) }
+  .sd-e[data-on="1"] > span:last-child { transform: translateX(8px) }
+  .sd-k { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--encre); font-size: 15px; font-weight: 700; transition: background .3s, color .3s }
+  .sd-e[data-on="1"] .sd-k { background: var(--encre); color: var(--peche) }
+  .sd-t { display: block; font-family: var(--serif); font-size: var(--t-3); line-height: 1.1 }
+  .sd-x { display: block; margin-top: 6px; font-size: var(--t-corps); line-height: 1.4; font-weight: 500; max-width: 28em }
+  .sd-e:not([data-on="1"]) .sd-x { color: #4b4b52 }
+  .sd-e:focus-visible { outline: 3px solid var(--encre); outline-offset: 4px; border-radius: 8px }
+
+  .sd-bref { background: var(--aubergine); color: var(--blanc); padding-top: clamp(52px, 5.4vw, 92px); padding-bottom: clamp(96px, 9vw, 144px) }
+  .sd-fiche { margin: clamp(28px, 3.4vw, 52px) 0 32px; border-top: 1px solid var(--trait) }
+  .sd-fiche div { display: grid; grid-template-columns: 13em minmax(0, 1fr); gap: 6px 24px; padding: 18px 0; border-bottom: 1px solid var(--trait) }
+  .sd-fiche dt { font-size: var(--t-petit); font-weight: 600; letter-spacing: .04em; color: var(--gris); padding-top: .25em }
+  .sd-fiche dd { margin: 0; font-family: var(--serif); font-size: var(--t-3); line-height: 1.2; text-wrap: pretty }
+
+  @media (max-width: 900px) { .sd-grille { grid-template-columns: minmax(0, 1fr) } }
+  @media (max-width: 560px) {
+    /* le schéma rétrécit : les textes grossissent pour rester lisibles */
+    .nt, .fg-t { font-size: 25px }
+    .b-inet .nt { font-size: 21px }
+    .cap { font-size: 20px }
+    .pil text, .plan-t, .zone-t { font-size: 19px }
+    .sd-carte { border-radius: 26px; padding: 12px 6px 14px }
+    .sd-fiche div { grid-template-columns: minmax(0, 1fr) }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mv { display: none }
+    .sd[data-etape="2"] .e2.fx, .sd[data-etape="3"] .e3.fx, .sd[data-etape="4"] .e4.fx, .sd[data-etape="5"] .e5 .fx { display: inline !important }
+    .sd *, .sd-e > span:last-child { animation: none !important; transition: none !important }
+  }
+</style>
+
+<script>
+  import { Site } from '../../scripts/site.js';
+
+  const textes = [
+    'Un FortiGate au centre du réseau, simulé dans GNS3.',
+    'Les postes du réseau local reçoivent leur adresse automatiquement (DHCP).',
+    'Les deux réseaux communiquent par un tunnel chiffré.',
+    'Un VRF isole un environnement, avec sa propre table de routage.',
+    'Les liens sont réunis dans une zone SD-WAN et surveillés par des sondes SLA.',
+  ];
+  const N = textes.length;
+
+  class Page extends Site {
+    state = { et: 0 };
+    /* les paquets ne bougent que si le schéma est à l'écran */
+    schema = (el) => {
+      if (!('IntersectionObserver' in window) || !el.pauseAnimations) return;
+      new IntersectionObserver(([e]) => (e.isIntersecting ? el.unpauseAnimations() : el.pauseAnimations())).observe(el);
+    };
+    renderVals() {
+      const k = this.state.et;
+      const et = {
+        n: String(k + 1),
+        label: `Étape ${k + 1} sur ${N} : ${textes[k]}`,
+        debut: k === 0 ? '' : undefined,
+        fin: k === N - 1 ? '' : undefined,
+        prec: () => this.setState({ et: Math.max(0, k - 1) }),
+        suiv: () => this.setState({ et: Math.min(N - 1, k + 1) }),
+        ref: this.schema,
+      };
+      for (let i = 0; i < N; i++) {
+        et['o' + i] = k === i ? '1' : '0';
+        et['a' + i] = k === i ? 'true' : 'false';
+        et['c' + i] = () => this.setState({ et: i });
+      }
+      return { et, navRef: this.navRef };
+    }
+  }
+  new Page().start();
+</script>

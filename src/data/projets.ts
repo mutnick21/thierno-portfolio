@@ -32,7 +32,8 @@ export type Projet = {
   icone: string;      // contenu SVG, viewBox 0 0 56 56
   phrase: string;
   schema: Schema;
-  liens: { video?: string; rapport?: string; site?: { href: string; texte: string } };
+  /* explication : la page animée du projet · rapport : le PDF dans public/rapports/ */
+  liens: { explication?: string; video?: string; rapport?: string; site?: { href: string; texte: string } };
 };
 
 /* tailles récurrentes de la maquette */
@@ -46,22 +47,25 @@ export const projets: Projet[] = [
   {
     id: 'sd-wan', titre: 'SD-WAN Fortinet', categorie: 'Réseaux', outil: 'FortiGate', couleur: 'peche',
     icone: '<path d="M12 28 C16 10 40 10 44 28"/><path d="M12 28 C16 46 40 46 44 28" stroke-dasharray="1 6"/><circle cx="12" cy="28" r="6" class="p"/><circle cx="44" cy="28" r="6" class="p"/>',
-    phrase: 'Un lien tombe, l’autre prend le relais.',
+    phrase: 'Trois liens, une seule zone SD-WAN.',
     schema: {
       type: 'reseau',
-      label: 'Schéma : le siège et le site sont reliés par deux liens. Le second prend le relais si le premier est coupé.',
+      label: 'Schéma : un FortiGate relie le réseau local à trois liens : Internet direct, un tunnel IPsec vers le routeur R1 et un VRF sur le routeur R2.',
       traits: [
-        { d: 'M150 220 C260 10 740 10 850 220', w: 18, flux: true },
-        { d: 'M150 220 C260 430 740 430 850 220', w: 5, pointille: '4 14' },
+        { d: 'M110 220 H420', w: 5 },
+        { d: 'M420 220 C600 220 680 66 860 66', w: 5 },
+        { d: 'M420 220 H860', w: 18, flux: true },
+        { d: 'M420 220 C600 220 680 374 860 374', w: 5, pointille: '4 14' },
       ],
       noeuds: [
-        { type: 'boite', x: 12.5, y: 50, l: '25%', h: HAUT, fs: 'clamp(17px, 2.2cqi, 32px)', gras: true, texte: ['Siège'] },
-        { type: 'boite', x: 87.5, y: 50, l: '25%', h: HAUT, fs: 'clamp(17px, 2.2cqi, 32px)', gras: true, texte: ['Site'] },
-        { type: 'pastille', x: 50, y: 31, texte: ['Lien 1'] },
-        { type: 'pastille', x: 50, y: 69, texte: ['Lien 2, secours'] },
+        { type: 'boite', x: 11, y: 50, l: '20%', h: 'clamp(52px, 8cqi, 96px)', fs: F_PETIT, gras: true, texte: ['Réseau', 'local'] },
+        { type: 'rond', x: 42, y: 50, l: ROND, fs: F_ROND, texte: ['FortiGate'] },
+        { type: 'boite', x: 86, y: 15, l: '24%', h: 'clamp(44px, 6.6cqi, 76px)', fs: F_PETIT, gras: true, texte: ['Internet'] },
+        { type: 'boite', x: 86, y: 50, l: '24%', h: 'clamp(44px, 6.6cqi, 76px)', fs: F_PETIT, gras: true, texte: ['R1, IPsec'] },
+        { type: 'boite', x: 86, y: 85, l: '24%', h: 'clamp(44px, 6.6cqi, 76px)', fs: F_PETIT, gras: true, texte: ['R2, VRF'] },
       ],
     },
-    liens: {},
+    liens: { video: '/projets/sd-wan/#video', rapport: '/rapports/sd-wan.pdf' },
   },
   {
     id: 'soc-wazuh', titre: 'SOC Wazuh', categorie: 'Cybersécurité', outil: 'SIEM', couleur: 'rose',
