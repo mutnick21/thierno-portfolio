@@ -18,10 +18,9 @@ const trace = 'M-90 250 L215 250 C280 250 270 200 335 200 L480 200 C545 200 540 
   <section id="accueil" class="marges accueil">
     <div class="stk accueil-grille">
       <div class="accueil-texte">
-        <h1 class="titre accueil-titre"><span data-in>Réseaux,</span><span data-in>sécurité</span><span data-in>et produit.</span></h1>
+        <h1 class="titre accueil-titre"><span data-in>Réseaux,</span><span data-in>télécoms</span><span data-in>et cybersécurité.</span></h1>
         <p data-in class="accueil-nom">{site.name}</p>
-        <p data-in class="accueil-role">Élève ingénieur en Informatique,<br />option Réseaux et Télécommunications</p>
-        <p data-in class="accueil-ecole">à l’ESP Dakar</p>
+        <p data-in class="accueil-role">Élève ingénieur en Informatique,<br />option Réseaux et Télécommunications <span class="insec">à l’ESP Dakar</span></p>
         <div data-in class="accueil-boutons">
           <a class="bt accueil-b1" href="/projets/">Voir mes projets</a>
           <a class="bt accueil-b2" href="#contact">M’écrire</a>
@@ -119,7 +118,7 @@ const trace = 'M-90 250 L215 250 C280 250 270 200 335 200 L480 200 C545 200 540 
   .accueil-titre { font-size: var(--t-hero); color: var(--blanc); font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; line-height: 1.04 }
   .accueil-titre span { display: block }
   .accueil-nom { margin: clamp(26px, 2.8vw, 42px) 0 0; font-size: var(--t-3); color: var(--peche); font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; line-height: 1.04 }
-  .accueil-role { margin: 10px 0 0; font-size: var(--t-lead); line-height: 1.35; font-weight: 600 }
+  .accueil-role { margin: 10px 0 28px; font-size: var(--t-lead); line-height: 1.35; font-weight: 600 }
   .accueil-ecole { margin: 10px 0 28px; font-size: var(--t-petit); line-height: 1.4; color: var(--gris) }
   .accueil-boutons { display: flex; flex-wrap: wrap; gap: 12px }
   .accueil-b1 { background: var(--peche); color: var(--encre) }
@@ -169,7 +168,8 @@ const trace = 'M-90 250 L215 250 C280 250 270 200 335 200 L480 200 C545 200 540 
   .pied a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 600 }
   @media (max-width: 900px) { .contact-grille { grid-template-columns: minmax(0, 1fr) } }
   @media (max-width: 560px) { .canaux a { grid-template-columns: minmax(0, 1fr) auto } .canal { grid-column: 1 / -1 } }
-  .accueil-cv { align-self: center; margin-left: 8px; min-height: 44px; display: inline-flex; align-items: center; font-size: 15px; font-weight: 600; color: var(--blanc); text-underline-offset: 5px }
+  .accueil-role .insec { white-space: nowrap }
+  .accueil-cv { align-self: center; padding: 0 6px; min-height: 44px; display: inline-flex; align-items: center; font-size: 15px; font-weight: 600; color: var(--blanc); text-underline-offset: 5px }
   #contact a:focus-visible { outline-color: var(--encre) }
 
 </style>
