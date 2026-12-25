@@ -1,5 +1,7 @@
 ---
-import '@fontsource-variable/bricolage-grotesque/standard.css';
+import '@fontsource/instrument-serif/latin-400.css';
+import '@fontsource/instrument-serif/latin-400-italic.css';
+import '@fontsource-variable/geist/wght.css';
 import '../styles/site.css';
 import Nav, { type Rubrique } from '../components/Nav.astro';
 import { site, socials } from '../data/site';
@@ -61,7 +63,6 @@ const jsonLd = JSON.stringify({
     <a class="evite" href="#contenu">Aller au contenu</a>
     <div class="racine">
       <Nav page={page} cable={cable} />
-      <div class="ondes" aria-hidden="true"><div class="onde" data-ref="v1"></div><div class="onde" data-ref="v2"></div><div class="onde" data-ref="v3"></div></div>
       <main id="contenu" tabindex="-1">
         <slot />
       </main>

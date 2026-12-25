@@ -99,11 +99,11 @@ const trace = 'M-90 250 L215 250 C280 250 270 200 335 200 L480 200 C545 200 540 
   .accueil { position: relative; padding-top: clamp(32px, 3.6vw, 56px); padding-bottom: clamp(48px, 7vw, 112px); overflow: hidden }
   .accueil-grille { position: relative; display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: center }
   .accueil-texte { position: relative; z-index: 1 }
-  .accueil-titre { font-size: clamp(66px, 11.2vw, 196px); line-height: .88; color: var(--blanc) }
+  .accueil-titre { font-size: var(--t-hero); color: var(--blanc); font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; line-height: 1.04 }
   .accueil-titre span { display: block }
-  .accueil-nom { margin: clamp(26px, 2.8vw, 42px) 0 0; font-size: clamp(27px, 2.75vw, 46px); line-height: 1.1; font-weight: 800; font-stretch: 92%; letter-spacing: -.02em; color: var(--peche) }
-  .accueil-role { margin: 10px 0 0; font-size: clamp(19px, 1.65vw, 26px); line-height: 1.35; font-weight: 600 }
-  .accueil-ecole { margin: 10px 0 28px; font-size: clamp(17px, 1.25vw, 20px); line-height: 1.4; color: var(--gris) }
+  .accueil-nom { margin: clamp(26px, 2.8vw, 42px) 0 0; font-size: var(--t-3); color: var(--peche); font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; line-height: 1.04 }
+  .accueil-role { margin: 10px 0 0; font-size: var(--t-lead); line-height: 1.35; font-weight: 600 }
+  .accueil-ecole { margin: 10px 0 28px; font-size: var(--t-petit); line-height: 1.4; color: var(--gris) }
   .accueil-boutons { display: flex; flex-wrap: wrap; gap: 12px }
   .accueil-b1 { background: var(--peche); color: var(--encre) }
   .accueil-b2 { color: var(--blanc); box-shadow: inset 0 0 0 2px var(--blanc) }
@@ -115,39 +115,27 @@ const trace = 'M-90 250 L215 250 C280 250 270 200 335 200 L480 200 C545 200 540 
   .feuille-lien { padding-top: clamp(64px, 7vw, 112px); padding-bottom: clamp(96px, 9vw, 152px); color: var(--encre) }
   .feuille-peche { background: var(--peche) }
   .feuille-turquoise { background: var(--turquoise) }
-  .grand { font-size: clamp(56px, 10.4vw, 184px) }
+  .grand { font-size: var(--t-1); font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; line-height: 1.04 }
 
   .parcours { background: var(--aubergine); padding-top: clamp(64px, 8vw, 128px); padding-bottom: clamp(56px, 7vw, 112px); overflow: hidden }
   .parcours-trace { position: relative; height: 290px; margin: 32px 0 20px }
   .parcours-trace svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none }
   .parcours-liste { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px }
-  .pa-per { color: var(--peche); font-weight: 700; font-size: clamp(17px, 1.6vw, 20px) }
-  .pn { font-weight: 700; line-height: 1.15; margin: 6px 0; font-size: 24px }
+  .pa-per { color: var(--peche); font-weight: 700; font-size: var(--t-petit) }
+  .pn { margin: 6px 0; font-size: var(--t-3); font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; line-height: 1.04 }
   .pa-det { color: var(--gris) }
-  @media (min-width: 761px) and (max-width: 1240px) { .pn { font-size: clamp(16px, 1.94vw, 24px) } }
 
   .contact { position: relative; background: var(--peche); color: var(--encre); padding-top: clamp(56px, 7vw, 112px); padding-bottom: 32px; overflow: hidden }
-  .contact-titre { line-height: .92; font-size: clamp(56px, 10.6vw, 184px); text-wrap: balance }
+  .contact-titre { font-size: var(--t-1); text-wrap: balance; font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; line-height: 1.04 }
   .contact-ligne { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; margin-top: 36px }
-  .contact-bt { background: var(--encre); color: var(--peche); min-height: 64px; padding: 0 38px; border-radius: 32px; font-size: 21px }
-  .contact-texte { font-size: clamp(19px, 1.7vw, 24px) }
+  .contact-bt { background: var(--encre); color: var(--peche); min-height: 64px; padding: 0 38px; border-radius: 32px; font-size: 16px}
+  .contact-texte { font-size: var(--t-lead) }
   .pied { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; margin-top: clamp(56px, 7vw, 104px); padding-top: 20px; border-top: 2px solid var(--encre) }
   .pied-liens { display: flex; gap: 24px; font-weight: 700 }
   .pied-liens a { min-height: 44px; display: inline-flex; align-items: center }
   .pied span:last-child { align-self: center }
   #contact a:focus-visible { outline-color: var(--encre) }
 
-  /* téléphone : tailles réduites */
-  @media (max-width: 760px) {
-    .accueil-titre { font-size: clamp(40px, 12vw, 66px) }
-    .accueil-nom { margin-top: 22px; font-size: 22px }
-    .accueil-role { font-size: 17px }
-    .accueil-ecole { font-size: 15px; margin-bottom: 24px }
-    .grand, .contact-titre { font-size: clamp(36px, 10.5vw, 56px) }
-    .pn { font-size: 20px }
-    .contact-bt { min-height: 56px; padding: 0 28px; font-size: 18px }
-    .contact-texte { font-size: 17px }
-  }
 </style>
 
 <script>
@@ -159,7 +147,7 @@ const trace = 'M-90 250 L215 250 C280 250 270 200 335 200 L480 200 C545 200 540 
       const s = this.state.sec;
       const on = (k) => (s === k ? 'page' : undefined);
       return {
-        navRef: this.navRef, v1: this.v1, v2: this.v2, v3: this.v3,
+        navRef: this.navRef,
         cur: { accueil: on('accueil'), projets: undefined, terrain: undefined, parcours: on('parcours'), certif: undefined },
         cable: { parcours: '#9EAEFF', terrain: '#2FB9B6' }[s] || '#F0EDE6',
       };

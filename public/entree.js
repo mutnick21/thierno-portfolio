@@ -1,18 +1,15 @@
 /* Lu dans <head>, avant le premier affichage (fichier externe : le CSP
    interdit les scripts inline).
    - html.js : le JavaScript tourne, le menu du téléphone peut s'afficher.
-   - html.arrivee : on vient d'une autre page du site par les ondes ; la
-     couleur de la dernière onde recouvre la page puis se lève (site.css). */
+   - html.vt : on arrive d'une autre page du site avec la transition du
+     navigateur ; src/scripts/site.js ne rejoue alors pas l'animation
+     d'ouverture, pour ne pas doubler le mouvement. */
 (function () {
   var html = document.documentElement;
   html.classList.add('js');
   try {
-    var c = sessionStorage.getItem('onde');
-    if (!c) return;
-    sessionStorage.removeItem('onde');
-    if (!/^#[0-9a-f]{6}$/i.test(c)) return;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    html.style.setProperty('--onde', c);
-    html.classList.add('arrivee');
-  } catch (e) { /* stockage indisponible : pas d'effet d'arrivée */ }
+    var nav = performance.getEntriesByType('navigation')[0];
+    var ref = document.referrer && new URL(document.referrer);
+    if (window.CSSViewTransitionRule && ref && ref.origin === location.origin && (!nav || nav.type !== 'reload')) html.classList.add('vt');
+  } catch (e) { /* sans effet */ }
 })();

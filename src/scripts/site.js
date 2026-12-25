@@ -6,8 +6,8 @@
      fichiers .html ;
    - une ancre dans l'adresse (/#parcours) ouvre directement la bonne partie ;
    - sur téléphone, un bouton Menu déplie les rubriques (menu()) ;
-   - la couleur de la dernière onde est retenue pour la page suivante, qui
-     s'ouvre en la levant (public/entree.js et site.css).
+   - le changement de page n'utilise plus les ondes : c'est la transition
+     native du navigateur (View Transitions, voir site.css).
 
    Dans le HTML :
    data-ref="nom"            appelle this.nom(element) au demarrage
@@ -36,11 +36,8 @@ export class Site {
       else el.setAttribute(nom, v);
     }));
   }
-  renderVals() { return { navRef: this.navRef, v1: this.v1, v2: this.v2, v3: this.v3 }; }
+  renderVals() { return { navRef: this.navRef }; }
   navRef = (el) => { this.nav = el; };
-  v1 = (el) => { this.w1 = el; };
-  v2 = (el) => { this.w2 = el; };
-  v3 = (el) => { this.w3 = el; };
   componentDidMount() {
     const root = this.nav && this.nav.parentElement;
     const main = root && root.querySelector('main');
@@ -50,8 +47,8 @@ export class Site {
     this.sheets = Array.from(main.children).filter((s) => s.tagName === 'SECTION' || s.classList.contains('fe'));
     this.ease = 'cubic-bezier(.16,.84,.24,1)';
     this.preparerMenu();
-    /* retour arrière : la page revient du cache avec les ondes encore posées */
-    window.addEventListener('pageshow', (e) => { if (e.persisted) this.nettoyer(); });
+    /* retour arrière : la page revient du cache, menu fermé */
+    window.addEventListener('pageshow', (e) => { if (e.persisted) this.menu(false, true); });
     this.onScroll = () => this.follow();
     this.onSize = () => { this.stack(); this.follow(); };
     this.onClick = (e) => this.click(e);
@@ -179,38 +176,8 @@ export class Site {
       }
       return;
     }
-    /* seules les pages du site déclenchent les ondes */
-    if (!/^\/[\w/-]*(#[\w-]*)?$/.test(href) || this.calm.matches) return;
-    e.preventDefault(); e.stopPropagation();
-    if (this.leave) return;
-    this.vers(a.getAttribute('data-vers'));
-    this.wave(a, e, a.getAttribute('data-fond') || '#0E0E10');
-  }
-  /* Changement de page : trois ondes partent du lien clique, la derniere a la couleur de la page suivante. */
-  wave(a, e, color) {
-    const w = [this.w1, this.w2, this.w3];
-    const box = this.w3.parentElement; box.style.display = 'block';
-    const b = this.w3.getBoundingClientRect(), r = a.getBoundingClientRect();
-    const k = b.width / (this.w3.offsetWidth || 1) || 1;
-    const x = ((e.clientX || r.left + r.width / 2) - b.left) / k, y = ((e.clientY || r.top + r.height / 2) - b.top) / k;
-    const R = Math.hypot(Math.max(x, this.w3.offsetWidth - x), Math.max(y, this.w3.offsetHeight - y)) + 20;
-    const autres = ['#2FB9B6', '#9EAEFF', '#F0EDE6'].filter((c) => c.toLowerCase() !== color.toLowerCase());
-    this.w1.style.background = autres[0]; this.w2.style.background = autres[1];
-    this.w3.style.background = color;
-    w.forEach((el, i) => el.animate([{ clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(${R}px at ${x}px ${y}px)` }], { duration: 500, delay: i * 80, easing: 'cubic-bezier(.6,.02,.25,1)', fill: 'both' }));
-    /* la page suivante s'ouvrira en levant cette couleur */
-    try { sessionStorage.setItem('onde', color); } catch (err) { /* sans effet d'arrivée */ }
-    this.leave = setTimeout(() => {
-      this.pass = a; a.click(); this.pass = null;
-      /* filet : si la page suivante ne vient pas (hors ligne), on découvre l'ancienne */
-      this.clean = setTimeout(() => this.nettoyer(), 4000);
-    }, 680);
-  }
-  nettoyer() {
-    clearTimeout(this.leave); clearTimeout(this.clean);
-    this.leave = null;
-    if (this.w3) { this.w3.parentElement.style.display = 'none'; [this.w1, this.w2, this.w3].forEach((el) => el.getAnimations().forEach((n) => n.cancel())); }
-    this.menu(false, true);
+    /* lien vers une autre page du site : retenir la partie de l'accueil à ouvrir */
+    if (/^\/[\w/-]*(#[\w-]*)?$/.test(href)) this.vers(a.getAttribute('data-vers'));
   }
   rise(el, delay, y) {
     if (!el || this.calm.matches) return;
@@ -218,7 +185,8 @@ export class Site {
   }
   /* Ouverture de la page : le titre monte, puis le portrait et ses ondes s'ouvrent depuis le centre. */
   arrive() {
-    if (this.calm.matches) return;
+    /* venue d'une autre page du site : la transition du navigateur suffit */
+    if (this.calm.matches || document.documentElement.classList.contains('vt')) return;
     const first = this.sheets[0];
     first.querySelectorAll('[data-in]').forEach((el, i) => this.rise(el, 80 + i * 90, 70));
     first.querySelectorAll('[data-zoom]').forEach((el, i) => el.animate([{ opacity: 0, transform: 'scale(.55)' }, { opacity: 1, transform: 'none' }], { duration: 1000, delay: 160 + i * 130, easing: this.ease, fill: 'backwards' }));

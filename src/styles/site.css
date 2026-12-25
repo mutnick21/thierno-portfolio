@@ -12,16 +12,30 @@
   --trait: #2e2e34;   /* filets sur aubergine */
   --ease: cubic-bezier(.16, .84, .24, 1);
   --marge: clamp(20px, 4.45vw, 88px);
+
+  /* Typographie : titres en Instrument Serif, texte en Geist.
+     Sept tailles pour tout le site ; chaque titre et chaque texte en prend une. */
+  --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --sans: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --t-hero: clamp(46px, 6.4vw, 100px);  /* grand titre de l'accueil */
+  --t-1: clamp(38px, 4.8vw, 76px);      /* titre de page et grandes feuilles */
+  --t-2: clamp(30px, 3.2vw, 50px);      /* titre de partie */
+  --t-3: clamp(21px, 1.85vw, 28px);     /* titre d'élément : ligne, carte, étape */
+  --t-lead: clamp(16px, 1.2vw, 18px);   /* paragraphe d'introduction */
+  --t-corps: 16px;                      /* texte courant */
+  --t-petit: 14px;                      /* légendes, dates */
   color-scheme: dark;
 }
+html { background: var(--aubergine) }
 
 body { margin: 0; background: var(--aubergine) }
 .racine {
   background: var(--aubergine);
   color: var(--blanc);
-  font-family: 'Bricolage Grotesque Variable', 'Arial Narrow', sans-serif;
-  font-size: 18px;
-  line-height: 1.5;
+  font-family: var(--sans);
+  font-size: var(--t-corps);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
   min-width: 0;
   overflow-wrap: break-word;
 }
@@ -50,15 +64,24 @@ section[id] { scroll-margin-top: 80px }
 .fe { position: relative; box-sizing: border-box; border-radius: 40px 40px 0 0; margin-top: -40px; overflow: hidden }
 .marges { padding-left: var(--marge); padding-right: var(--marge) }
 
-/* Changement de page : trois ondes de couleur. */
-.ondes { display: none; position: fixed; inset: 0; z-index: 50; pointer-events: none }
-.onde { position: fixed; inset: 0; clip-path: circle(0px) }
+/* Changement de page : transition native du navigateur (View Transitions).
+   Le menu reste en place ; l'ancienne page s'efface en montant légèrement,
+   la nouvelle arrive par-dessous. Les navigateurs qui ne la gèrent pas
+   changent de page normalement. */
+@view-transition { navigation: auto }
+.nv { view-transition-name: entete }
+::view-transition-group(entete) { animation-duration: .35s }
+::view-transition-old(root) { animation: vt-sort .2s cubic-bezier(.4, 0, 1, 1) both }
+::view-transition-new(root) { animation: vt-entre .55s var(--ease) .06s both }
+@keyframes vt-sort { to { opacity: 0; transform: translateY(-14px) } }
+@keyframes vt-entre { from { opacity: 0; transform: translateY(26px) } }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none } }
 
 /* Titres et boutons récurrents */
-.titre { margin: 0; font-weight: 800; font-stretch: 92%; letter-spacing: -.025em; line-height: .9 }
+.titre { margin: 0; font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; line-height: 1.04 }
 .bt {
   display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 26px;
-  box-sizing: border-box; font-weight: 700; font-size: 17px; text-decoration: none;
+  box-sizing: border-box; font-weight: 700; font-size: 15px; text-decoration: none;
 }
 .bt-plein { background: var(--encre); color: var(--blanc) }
 .bt-creux { background: transparent; color: var(--encre); border: 2px solid var(--encre) }
@@ -72,13 +95,13 @@ section[id] { scroll-margin-top: 80px }
 }
 .nv nav:not(.np) { display: flex; align-items: stretch; flex: 1 }
 .nv::before { content: ''; position: absolute; left: 0; bottom: 0; width: calc(var(--g) - var(--i)); height: var(--w); background: var(--c); transition: background .3s }
-.ni { position: relative; display: flex; align-items: center; padding: 6px var(--i) 0; font-size: 19px; font-weight: 600; text-decoration: none; white-space: nowrap }
+.ni { position: relative; display: flex; align-items: center; padding: 6px var(--i) 0; font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap }
 .ni > span:last-child { position: relative }
 .ni:hover { color: var(--c) }
 .ni:not([aria-current=page])::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: var(--w); background: var(--c); transition: background .3s }
 .na, .nf { display: none; position: absolute; box-sizing: border-box; border: 0 solid var(--c); transition: border-color .3s }
 .ni[aria-current=page] .na, .ni[aria-current=page] .nf { display: block }
-.ni[aria-current=page] { font-weight: 800 }
+.ni[aria-current=page] { font-weight: 650 }
 .na { left: calc(var(--r) - var(--w)); right: calc(var(--r) - var(--w)); top: 12px; bottom: calc(var(--r) - 1px); border-width: var(--w) var(--w) 0; border-radius: 22px 22px 0 0; transform-origin: bottom; animation: monte .28s cubic-bezier(.2, .8, .2, 1) }
 .nf { bottom: 0; width: var(--r); height: var(--r); border-bottom-width: var(--w) }
 .nf.l { left: 0; border-right-width: var(--w); border-bottom-right-radius: var(--r) }
@@ -86,14 +109,14 @@ section[id] { scroll-margin-top: 80px }
 @keyframes monte { from { transform: scaleY(.2) } }
 .nl { flex: 1; align-self: flex-end; height: var(--w); background: var(--c); transition: background .3s }
 .ns { flex: none; width: 64px; height: 80px; color: var(--c); transition: color .3s }
-.nc { align-self: center; display: inline-flex; align-items: center; min-height: 50px; padding: 0 26px; border-radius: 14px; background: var(--c); color: var(--aubergine); font-weight: 800; font-size: 18px; text-decoration: none; transition: background .3s }
+.nc { align-self: center; display: inline-flex; align-items: center; min-height: 50px; padding: 0 26px; border-radius: 14px; background: var(--c); color: var(--aubergine); font-weight: 650; font-size: 15px; text-decoration: none; transition: background .3s }
 .nc:focus-visible { outline-color: var(--blanc) }
 .nb, .nk { display: none }
 @media (max-width: 1240px) { .nv { --i: 24px } }
-@media (max-width: 1080px) { .nv { --i: 16px } .ni[aria-current=page] { padding-left: calc(var(--i) + 7px); padding-right: calc(var(--i) + 7px) } .ni, .nc { font-size: 17px } .nc { padding: 0 20px } }
-@media (max-width: 900px) { .nv { --i: 14px } .ni[aria-current=page] { padding-left: calc(var(--i) + 11px); padding-right: calc(var(--i) + 11px) } .ni, .nc { font-size: 16px } .nc { padding: 0 16px } .ns { width: 36px } }
-@media (max-width: 760px) { .nv { height: 68px; --w: 5px; --r: 10px; --i: 11px; --g: 20px } .ni, .nc { font-size: 15px } .na { border-radius: 16px 16px 0 0; top: 10px } .ns { width: 26px; height: 68px } .ns path { stroke-width: 5px } .nc { min-height: 44px; padding: 0 13px; border-radius: 12px } .ni[aria-current=page] { padding-left: calc(var(--i) + 5px); padding-right: calc(var(--i) + 5px) } }
-@media (max-width: 640px) { .nv { height: 108px; --i: 16px; padding: 0 10px 0 0 } .nv::before { display: none } .nv nav:not(.np) { flex-wrap: wrap; align-content: flex-start } .ni { height: 54px; box-sizing: border-box; font-size: 16px } .ni[aria-current=page] { padding-left: var(--i); padding-right: var(--i) } .na { top: 7px; border-radius: 14px 14px 0 0 } .nb { display: block; flex: 1; align-self: flex-end; height: var(--w); margin-right: -10px; background: var(--c); transition: background .3s } .nk { display: block; flex-basis: 100%; height: 0 } .ns { width: 22px; height: 54px } .nc { min-height: 44px; padding: 0 14px; font-size: 15px } }
+@media (max-width: 1080px) { .nv { --i: 16px } .ni[aria-current=page] { padding-left: calc(var(--i) + 7px); padding-right: calc(var(--i) + 7px) } .ni, .nc { font-size: 15px } .nc { padding: 0 20px } }
+@media (max-width: 900px) { .nv { --i: 14px } .ni[aria-current=page] { padding-left: calc(var(--i) + 11px); padding-right: calc(var(--i) + 11px) } .ni, .nc { font-size: 15px } .nc { padding: 0 16px } .ns { width: 36px } }
+@media (max-width: 760px) { .nv { height: 68px; --w: 5px; --r: 10px; --i: 11px; --g: 20px } .ni, .nc { font-size: 14px } .na { border-radius: 16px 16px 0 0; top: 10px } .ns { width: 26px; height: 68px } .ns path { stroke-width: 5px } .nc { min-height: 44px; padding: 0 13px; border-radius: 12px } .ni[aria-current=page] { padding-left: calc(var(--i) + 5px); padding-right: calc(var(--i) + 5px) } }
+@media (max-width: 640px) { .nv { height: 108px; --i: 16px; padding: 0 10px 0 0 } .nv::before { display: none } .nv nav:not(.np) { flex-wrap: wrap; align-content: flex-start } .ni { height: 54px; box-sizing: border-box; font-size: 15px } .ni[aria-current=page] { padding-left: var(--i); padding-right: var(--i) } .na { top: 7px; border-radius: 14px 14px 0 0 } .nb { display: block; flex: 1; align-self: flex-end; height: var(--w); margin-right: -10px; background: var(--c); transition: background .3s } .nk { display: block; flex-basis: 100%; height: 0 } .ns { width: 22px; height: 54px } .nc { min-height: 44px; padding: 0 14px; font-size: 15px } }
 @media (max-width: 389px) { .nv { --i: 13px } }
 @media (max-width: 359px) { .nv { --i: 11px } .ni[aria-current=page] { padding-left: 15px; padding-right: 15px } .ni, .nc { font-size: 14px } .nc { padding: 0 11px } .ns { width: 14px } }
 @media (max-width: 760px) { section[id] { scroll-margin-top: 68px } }
@@ -108,14 +131,14 @@ section[id] { scroll-margin-top: 80px }
   .js .nv::before { display: block }
   .js .nv nav:not(.np) { flex-wrap: nowrap; min-width: 0 }
   .js .ni:not([aria-current=page]), .js .nb, .js .nk, .js .nc { display: none }
-  .js .ni { height: auto; font-size: 17px }
+  .js .ni { height: auto; font-size: 15px }
   .js .ni[aria-current=page] { padding-left: calc(var(--i) + 4px); padding-right: calc(var(--i) + 4px) }
   .js .na { top: 9px; border-radius: 14px 14px 0 0 }
   .js .ns { width: 26px; height: 64px }
   .js .nm {
     display: inline-flex; align-items: center; gap: 10px; align-self: center; flex: none;
     min-height: 44px; padding: 0 16px; border: 0; border-radius: 12px;
-    background: var(--c); color: var(--aubergine); font: inherit; font-size: 16px; font-weight: 800;
+    background: var(--c); color: var(--aubergine); font: inherit; font-size: 15px; font-weight: 650;
     cursor: pointer; transition: background .3s;
   }
   .nm:focus-visible { outline-color: var(--blanc) }
@@ -137,33 +160,22 @@ section[id] { scroll-margin-top: 80px }
   .np li:last-child { border-bottom: 1px solid var(--trait) }
   .npl {
     display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 66px;
-    font-size: 30px; font-weight: 800; font-stretch: 92%; letter-spacing: -.02em; line-height: 1.05;
-    text-decoration: none; color: var(--blanc);
-  }
+    font-size: var(--t-2);
+    text-decoration: none; color: var(--blanc); font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; line-height: 1.04 }
   .npl .fl { width: 22px; height: 22px; opacity: .55; transition: transform .35s var(--ease), opacity .2s }
   .npl[aria-current=page] { color: var(--c) }
   .npl[aria-current=page] .fl, .npl:hover .fl { opacity: 1; transform: translateX(4px) }
   .npc {
     display: flex; align-items: center; justify-content: center; margin-top: 28px; min-height: 56px;
     border-radius: 16px; background: var(--c); color: var(--aubergine);
-    font-size: 19px; font-weight: 800; text-decoration: none;
+    font-size: 16px; font-weight: 650; text-decoration: none;
   }
   .npc:focus-visible { outline-color: var(--blanc) }
 }
 
-/* ---------- Arrivée sur une page : la couleur des ondes se lève ----------
-   html.arrivee et --onde sont posés par public/entree.js, avant le premier
-   affichage, pour que la nouvelle page n'apparaisse pas d'un coup. */
-.arrivee body::after {
-  content: ''; position: fixed; inset: 0 0 -90px; z-index: 60; pointer-events: none;
-  background: var(--onde, #0E0E10); border-radius: 0 0 50% 50% / 0 0 90px 90px;
-  animation: leve .7s cubic-bezier(.7, 0, .2, 1) .04s forwards;
-}
-@keyframes leve { to { transform: translateY(-100%) } }
-
 /* ---------- Grilles d'icônes de l'accueil ---------- */
 .hg { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 28px clamp(10px, 1.3vw, 22px); margin-top: clamp(36px, 4vw, 68px) }
-.hc { display: block !important; font-weight: 700; font-size: clamp(16px, 1.25vw, 20px); line-height: 1.2; letter-spacing: -.01em }
+.hc { display: block !important; font-weight: 700; font-size: var(--t-corps); line-height: 1.2; letter-spacing: -.01em }
 .hc > span { display: block; margin-top: 12px; text-wrap: balance }
 @media (max-width: 1100px) { .hg { grid-template-columns: repeat(5, minmax(0, 1fr)) } }
 @media (max-width: 760px) { .hg { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
@@ -171,9 +183,9 @@ section[id] { scroll-margin-top: 80px }
 .hc > .hs { width: 100px; height: 100px; border-radius: 26px }
 .hc > .hl { display: flex; align-items: center; justify-content: center; width: min(100%, 150px); height: 100px; margin: 0; border-radius: 26px; overflow: hidden }
 .hl img { display: block; width: 100%; height: 100%; padding: 10px 14px; box-sizing: border-box; object-fit: contain }
-.he > span:nth-child(2) { font-size: clamp(38px, 4vw, 68px); font-weight: 800; font-stretch: 92%; letter-spacing: -.025em; line-height: .95 }
+.he > span:nth-child(2) { font-size: var(--t-2); font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; line-height: 1.04 }
 @media (max-width: 1000px) { .hg.ht { grid-template-columns: repeat(2, minmax(0, 1fr)) } .he { grid-column: span 2 } }
-.ht .hc { font-size: clamp(18px, 1.6vw, 24px) }
+.ht .hc { font-size: var(--t-lead) }
 .hc > .hy { margin-top: 6px; font-weight: 500 }
 .hp { display: block; width: clamp(64px, 6.4vw, 108px); height: clamp(64px, 6.4vw, 108px); border-radius: 30%; background: var(--encre); fill: none; stroke: var(--c); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round }
 .hp .p { fill: var(--c); stroke: none }
@@ -207,11 +219,3 @@ section[id] { scroll-margin-top: 80px }
   .fl { transition: none }
 }
 
-/* téléphone : tailles réduites (le reste est dans chaque page) */
-@media (max-width: 760px) {
-  .racine { font-size: 17px }
-  .bt { min-height: 48px; padding: 0 22px; font-size: 16px }
-  .he > span:nth-child(2) { font-size: 32px }
-  .ht .hc { font-size: 17px }
-  .hc { font-size: 15px }
-}

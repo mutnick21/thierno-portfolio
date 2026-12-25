@@ -32,42 +32,33 @@ import { cv } from '../data/site';
 
 <style>
   .cert-tete { background: var(--aubergine); padding-top: clamp(24px, 2.6vw, 44px); padding-bottom: clamp(88px, 8vw, 128px); overflow: hidden }
-  .cert-h1 { margin-left: -.03em; line-height: .86; font-size: clamp(42px, 13vw, 250px); color: var(--blanc) }
+  .cert-h1 { margin-left: -.03em; font-size: var(--t-1); color: var(--blanc); font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; line-height: 1.04 }
   .cl { list-style: none; position: relative; margin: clamp(40px, 4.6vw, 76px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px }
   .cl::before { content: ""; position: absolute; left: -100vw; right: -100vw; top: 9px; height: 26px; background: var(--turquoise) }
-  .cl a { position: relative; display: block; padding-top: 66px; text-decoration: none; font-size: clamp(20px, 2.1vw, 34px); line-height: 1.1; font-weight: 800; font-stretch: 92%; letter-spacing: -.015em; text-wrap: balance }
+  .cl a { position: relative; display: block; padding-top: 66px; text-decoration: none; font-size: var(--t-3); text-wrap: balance; font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; line-height: 1.04 }
   .cl a::before { content: ""; position: absolute; left: 0; top: 0; width: 44px; height: 44px; box-sizing: border-box; border-radius: 50%; border: 12px solid var(--turquoise); background: var(--aubergine); transition: background .25s }
   .cl a:hover::before { background: var(--blanc) }
-  .cl span { display: block; margin-top: 8px; font-size: clamp(17px, 1.3vw, 20px); font-weight: 500; font-stretch: 100%; letter-spacing: 0; color: var(--gris) }
+  .cl span { display: block; font-family: var(--sans); line-height: 1.4; margin-top: 8px; font-size: var(--t-petit); font-weight: 500; font-stretch: 100%; letter-spacing: 0; color: var(--gris) }
   .cl a:focus-visible { outline: 3px solid var(--blanc); outline-offset: 6px; border-radius: 10px }
 
   .cert { color: var(--encre); padding-top: clamp(52px, 5.4vw, 92px); padding-bottom: clamp(92px, 8.4vw, 136px) }
   .cs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(28px, 5vw, 84px); align-items: center }
-  .cs h2 { margin: 0 0 0 -.02em; font-weight: 800; font-stretch: 92%; letter-spacing: -.025em; line-height: .88; font-size: clamp(46px, 6.5vw, 118px); text-wrap: balance }
-  .cs .or { margin: 0 0 14px; font-size: clamp(20px, 1.7vw, 27px); font-weight: 700 }
+  .cs h2 { margin: 0 0 0 -.02em; font-size: var(--t-2); text-wrap: balance; font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; line-height: 1.04 }
+  .cs .or { margin: 0 0 14px; font-size: var(--t-corps); font-weight: 700 }
   .cert-date { font-weight: 500 }
-  .cs .le { margin: clamp(20px, 2vw, 32px) 0 clamp(24px, 2.4vw, 38px); font-size: clamp(20px, 1.75vw, 28px); line-height: 1.35; font-weight: 500; max-width: 24em; text-wrap: pretty }
+  .cs .le { margin: clamp(20px, 2vw, 32px) 0 clamp(24px, 2.4vw, 38px); font-size: var(--t-lead); line-height: 1.35; font-weight: 500; max-width: 24em; text-wrap: pretty }
   .cs ul { list-style: none; margin: 0; padding: 0 }
-  .cs li { padding: 14px 0; border-top: 2px solid var(--encre); font-size: clamp(18px, 1.45vw, 23px); font-weight: 700; line-height: 1.3 }
+  .cs li { padding: 14px 0; border-top: 2px solid var(--encre); font-size: var(--t-corps); font-weight: 700; line-height: 1.3 }
   .cs li:last-child { border-bottom: 2px solid var(--encre) }
   .cs :global(svg) { display: block; width: 100%; height: auto; box-sizing: border-box; padding: clamp(10px, 1.6vw, 26px); border-radius: 44px; aspect-ratio: 640 / 460 }
   @media (max-width: 760px) {
     .cl { grid-template-columns: minmax(0, 1fr); gap: 0 }
     .cl::before { left: 16px; right: auto; top: 10px; bottom: 60px; width: 12px; height: auto }
-    .cl a { padding: 0 0 30px 64px; min-height: 44px; font-size: 25px }
+    .cl a { padding: 0 0 30px 64px; min-height: 44px }
     .cs { grid-template-columns: minmax(0, 1fr) }
     .cs :global(svg) { border-radius: 28px }
   }
 
-  /* téléphone : tailles réduites */
-  @media (max-width: 760px) {
-    .cert-h1 { font-size: clamp(36px, 11vw, 64px) }
-    .cl a { font-size: 21px }
-    .cl span { font-size: 15px }
-    .cs h2 { font-size: clamp(32px, 9.5vw, 46px) }
-    .cs .or, .cs .le { font-size: 17px }
-    .cs li { font-size: 16px }
-  }
 </style>
 
 <script>

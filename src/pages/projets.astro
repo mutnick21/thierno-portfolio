@@ -39,12 +39,8 @@ import '../styles/liste.css';
 </Layout>
 
 <style>
-  .projets-titre { padding: clamp(20px, 2vw, 32px) 0 clamp(24px, 2.2vw, 36px); font-size: clamp(46px, 6.6vw, 116px); color: var(--blanc) }
+  .projets-titre { padding: clamp(20px, 2vw, 32px) 0 clamp(24px, 2.2vw, 36px); font-size: var(--t-1); color: var(--blanc); font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; line-height: 1.04 }
 
-  /* téléphone : tailles réduites */
-  @media (max-width: 760px) {
-    .projets-titre { font-size: clamp(34px, 10vw, 46px) }
-  }
 </style>
 
 <script>
@@ -65,7 +61,7 @@ import '../styles/liste.css';
         pick['p' + k] = () => { clearTimeout(this.tard); this.setState({ vu: k }); };
         hov['p' + k] = () => { clearTimeout(this.tard); if (window.matchMedia('(min-width: 901px)').matches) this.tard = setTimeout(() => this.setState({ vu: k }), 140); };
       }
-      return { on, ex, pick, hov, out: () => clearTimeout(this.tard), navRef: this.navRef, v1: this.v1, v2: this.v2, v3: this.v3 };
+      return { on, ex, pick, hov, out: () => clearTimeout(this.tard), navRef: this.navRef };
     }
   }
   new Page().start();
