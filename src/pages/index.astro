@@ -1,78 +1,157 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-import Hero from '../components/Hero.astro';
-import SectionHeader from '../components/SectionHeader.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import Contact from '../components/Contact.astro';
-import { projects, countByDomain } from '../data/projects';
-import { domains, domainIcons } from '../data/domains';
-import { site } from '../data/site';
+import portrait from '../assets/portrait.png';
+import { projets } from '../data/projets';
+import { clubs, stage } from '../data/experiences';
+import { parcours } from '../data/parcours';
+import { site, socials, mailtoHref, cv } from '../data/site';
 
-/* le stage d'abord : c'est l'expérience la plus parlante pour un recruteur */
-const featured = projects
-  .map((p, i) => ({ p, i }))
-  .filter(({ p }) => p.featured)
-  .sort((a, b) => Number(b.p.context.startsWith('Stage')) - Number(a.p.context.startsWith('Stage')));
+const iconeFortiweb = projets.find((p) => p.id === 'fortiweb')!.icone;
+const trace = 'M-90 250 L215 250 C280 250 270 200 335 200 L480 200 C545 200 540 150 605 150 L750 150 C815 150 810 95 875 95 L1020 95 C1085 95 1080 40 1145 40 L1540 40';
 ---
-<Layout description={site.description}>
-  <Hero />
-
-  <!-- ░ projets phares ░ -->
-  <section aria-labelledby="phares-title" class="section">
-    <div class="container-page">
-      <div class="flex flex-wrap items-end justify-between gap-6">
-        <SectionHeader id="phares-title" eyebrow="Réalisations" title="Projets phares." />
-        <a href="/projets/" class="link-more reveal">Les {projects.length} projets <span aria-hidden="true">→</span></a>
+<Layout title="Thierno Abdoulaye Sall, élève ingénieur en réseaux et télécommunications" page="accueil">
+  <section id="accueil" class="marges accueil">
+    <div class="stk accueil-grille">
+      <div class="accueil-texte">
+        <h1 class="titre accueil-titre"><span data-in>Réseaux,</span><span data-in>sécurité</span><span data-in>et produit.</span></h1>
+        <p data-in class="accueil-nom">{site.name}</p>
+        <p data-in class="accueil-role">Élève ingénieur en Informatique,<br />option Réseaux et Télécommunications</p>
+        <p data-in class="accueil-ecole">ESP de Dakar</p>
+        <div data-in class="accueil-boutons">
+          <a class="bt accueil-b1" href="/projets/">Voir mes projets</a>
+          <a class="bt accueil-b2" href="#contact">M’écrire</a>
+        </div>
       </div>
-      <ul class="grid md:grid-cols-2 gap-6 md:gap-7 mt-12">
-        {featured.map(({ p, i }, k) => (
-          <li class="reveal" style={`transition-delay:${(k % 2) * 90}ms`}>
-            <ProjectCard project={p} index={i} compact />
-          </li>
-        ))}
-      </ul>
+      <div class="arc">
+        <svg data-zoom aria-hidden="true" viewBox="0 0 460 460" preserveAspectRatio="none" class="arc-ondes">
+          <circle cx="230" cy="230" r="284" fill="none" stroke="#FFF6EE" stroke-width="1.6" opacity="0.5" />
+          <circle cx="230" cy="230" r="340" fill="none" stroke="#FFF6EE" stroke-width="1.6" opacity="0.32" />
+          <circle cx="230" cy="230" r="400" fill="none" stroke="#FFF6EE" stroke-width="1.6" opacity="0.18" class="d" />
+          <circle cx="204" cy="252" r="230" fill="#E88BA6" />
+          <g class="or1"><circle cx="404.8" cy="6.2" r="25" fill="#8FD3CC" /></g>
+          <g class="or2"><circle cx="-85.2" cy="357.4" r="13" fill="#F6DBC0" /></g>
+          <g class="or3 d"><circle cx="-16.3" cy="-85.2" r="8" fill="#E88BA6" /></g>
+        </svg>
+        <div data-zoom class="arc-photo">
+          <Image src={portrait} alt="Portrait de Thierno Abdoulaye Sall" widths={[280, 460, 920]} sizes="(max-width: 760px) 70vw, 460px" loading="eager" fetchpriority="high" />
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- ░ les quatre couches ░ -->
-  <section aria-labelledby="couches-title" class="section pt-0 md:pt-0">
-    <div class="container-page">
-      <div class="flex flex-wrap items-end justify-between gap-6">
-        <SectionHeader id="couches-title" eyebrow="Expertise" title="Quatre couches, une même rigueur." />
-        <a href="/expertise/" class="link-more reveal">Toutes les compétences <span aria-hidden="true">→</span></a>
-      </div>
+  <a id="projets" class="fe lien-feuille marges feuille-lien feuille-peche" href="/projets/" data-fond="#26101C">
+    <h2 class="titre grand">Voir tous les projets</h2>
+    <span class="hg">
+      {projets.map((p) => (
+        <span class="lig hc"><svg class="hp" aria-hidden="true" viewBox="0 0 56 56" style={`--c: ${cv(p.couleur)}`} set:html={p.icone} /><span>{p.titre}</span></span>
+      ))}
+    </span>
+  </a>
 
-      <!-- une pile, comme un modèle en couches : chaque ligne renvoie aux
-           projets du domaine -->
-      <ol class="stack mt-12 border-t border-plum-800">
-        {domains.map((d, i) => (
-          <li class="reveal" style={`--accent:${d.accent}; transition-delay:${i * 70}ms`}>
-            <a href={`/projets/?cat=${d.slug}`} class="layer group grid grid-cols-[auto_1fr_auto] md:grid-cols-[3.5rem_16rem_1fr_auto] items-center gap-x-5 md:gap-x-8 gap-y-2 py-6 md:py-7 px-2 md:px-4 border-b border-plum-800">
-              <span aria-hidden="true" class="w-10 h-10 rounded-full grid place-items-center" style="color:rgb(var(--accent)); border:1px solid rgb(var(--accent)/.3); background:rgb(var(--accent)/.08)">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={domainIcons[d.icon]} />
-              </span>
-              <span class="font-display font-semibold text-lg md:text-xl text-cream-100">{d.title}</span>
-              <span class="hidden md:block text-lilac-300 text-[0.95rem] truncate">{d.skills.slice(0, 4).map((s) => s.name).join(' · ')}</span>
-              <span class="font-mono text-[12px] uppercase tracking-[0.12em] whitespace-nowrap" style="color:rgb(var(--accent))">
-                {countByDomain(d.key)} <span class="hidden sm:inline">projet{countByDomain(d.key) > 1 ? 's' : ''}</span>
-                <span aria-hidden="true" class="arrow inline-block ml-1">→</span>
-              </span>
-            </a>
-          </li>
-        ))}
-      </ol>
+  <a id="terrain" class="fe lien-feuille marges feuille-lien feuille-turquoise" href="/experiences/" data-fond="#26101C">
+    <h2 class="titre grand">Expériences</h2>
+    <span class="hg ht">
+      <span class="lig hc"><svg class="hp hs" aria-hidden="true" viewBox="0 0 56 56" style="--c: var(--peche)" set:html={iconeFortiweb} /><span>{stage.nom}</span><span class="hy">{stage.resume}</span></span>
+      {clubs.map((c, i) => (
+        <span class:list={['lig hc', { he: i === 0 }]}>
+          <span class="hl" style={`background: ${c.fondLogo}`}><Image src={c.logo} alt="" widths={[150, 300]} sizes="150px" /></span>
+          <span>{c.nom}</span>
+          <span class="hy">{i === 0 ? `${c.role}, ${c.periode}` : c.periode}</span>
+        </span>
+      ))}
+    </span>
+  </a>
+
+  <section id="parcours" class="fe marges parcours">
+    <h2 class="titre grand">Parcours</h2>
+    <div class="d parcours-trace">
+      <svg data-trace aria-hidden="true" viewBox="0 0 1440 290" preserveAspectRatio="none">
+        <path d={trace} fill="none" stroke="#F6DBC0" stroke-width="26" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+        <path d={trace} fill="none" stroke="rgba(255,255,255,.38)" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke" transform="translate(0,-4)" />
+      </svg>
     </div>
+    <ol class="stk pil parcours-liste">
+      {parcours.map((e) => (
+        <li class="pas">
+          <div class="pa-per">{e.periode}</div>
+          <div class="pn">{e.titre}</div>
+          {e.detail && <div class="pa-det">{e.detail}</div>}
+        </li>
+      ))}
+    </ol>
   </section>
 
-  <div class="border-t border-plum-800">
-    <Contact variant="band" />
-  </div>
+  <section id="contact" class="fe marges contact">
+    <h2 class="titre contact-titre">Construisons la suite.</h2>
+    <div class="contact-ligne">
+      <a class="bt contact-bt" href={mailtoHref}>M’écrire</a>
+      <span class="contact-texte">Un projet, une collaboration ou une question sur les réseaux : {site.email}</span>
+    </div>
+    <footer class="pied">
+      <span class="pied-liens"><a href={socials.linkedin}>LinkedIn</a><a href={socials.github}>GitHub</a></span>
+      <span>{site.name}, Dakar, 2026</span>
+    </footer>
+  </section>
 </Layout>
 
 <style>
-  .layer { transition: background-color .3s ease; }
-  .layer:hover { background: linear-gradient(90deg, rgb(var(--accent) / .08), transparent 70%); }
-  .layer .arrow { transition: transform .35s cubic-bezier(.22,1,.36,1); }
-  .layer:hover .arrow { transform: translateX(4px); }
-  @media (prefers-reduced-motion: reduce) { .layer .arrow { transition: none; } }
+  .accueil { position: relative; padding-top: clamp(32px, 3.6vw, 56px); padding-bottom: clamp(48px, 7vw, 112px); overflow: hidden }
+  .accueil-grille { position: relative; display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: center }
+  .accueil-texte { position: relative; z-index: 1 }
+  .accueil-titre { font-size: clamp(66px, 11.2vw, 196px); line-height: .88; color: var(--blanc) }
+  .accueil-titre span { display: block }
+  .accueil-nom { margin: clamp(26px, 2.8vw, 42px) 0 0; font-size: clamp(27px, 2.75vw, 46px); line-height: 1.1; font-weight: 800; font-stretch: 92%; letter-spacing: -.02em; color: var(--peche) }
+  .accueil-role { margin: 10px 0 0; font-size: clamp(19px, 1.65vw, 26px); line-height: 1.35; font-weight: 600 }
+  .accueil-ecole { margin: 10px 0 28px; font-size: clamp(17px, 1.25vw, 20px); line-height: 1.4; color: var(--gris) }
+  .accueil-boutons { display: flex; flex-wrap: wrap; gap: 12px }
+  .accueil-b1 { background: var(--peche); color: var(--encre) }
+  .accueil-b2 { color: var(--blanc); box-shadow: inset 0 0 0 2px var(--blanc) }
+  .arc { position: relative; width: 100%; max-width: 460px; justify-self: end }
+  .arc-ondes { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none }
+  .arc-photo { position: relative; aspect-ratio: 1 / 1; border-radius: 50%; overflow: hidden; background: var(--peche) }
+  .arc-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transform: scale(1.02) }
+
+  .feuille-lien { padding-top: clamp(64px, 7vw, 112px); padding-bottom: clamp(96px, 9vw, 152px); color: var(--encre) }
+  .feuille-peche { background: var(--peche) }
+  .feuille-turquoise { background: var(--turquoise) }
+  .grand { font-size: clamp(56px, 10.4vw, 184px) }
+
+  .parcours { background: var(--aubergine); padding-top: clamp(64px, 8vw, 128px); padding-bottom: clamp(56px, 7vw, 112px); overflow: hidden }
+  .parcours-trace { position: relative; height: 290px; margin: 32px 0 20px }
+  .parcours-trace svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none }
+  .parcours-liste { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px }
+  .pa-per { color: var(--peche); font-weight: 700; font-size: clamp(17px, 1.6vw, 20px) }
+  .pn { font-weight: 700; line-height: 1.15; margin: 6px 0; font-size: 24px }
+  .pa-det { color: var(--gris) }
+  @media (min-width: 761px) and (max-width: 1240px) { .pn { font-size: clamp(16px, 1.94vw, 24px) } }
+
+  .contact { position: relative; background: var(--peche); color: var(--encre); padding-top: clamp(56px, 7vw, 112px); padding-bottom: 32px; overflow: hidden }
+  .contact-titre { line-height: .92; font-size: clamp(56px, 10.6vw, 184px); text-wrap: balance }
+  .contact-ligne { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; margin-top: 36px }
+  .contact-bt { background: var(--encre); color: var(--peche); min-height: 64px; padding: 0 38px; border-radius: 32px; font-size: 21px }
+  .contact-texte { font-size: clamp(19px, 1.7vw, 24px) }
+  .pied { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; margin-top: clamp(56px, 7vw, 104px); padding-top: 20px; border-top: 2px solid var(--encre) }
+  .pied-liens { display: flex; gap: 24px; font-weight: 700 }
+  .pied-liens a { min-height: 44px; display: inline-flex; align-items: center }
+  .pied span:last-child { align-self: center }
+  #contact a:focus-visible { outline-color: var(--encre) }
 </style>
+
+<script>
+  import { Site } from '../scripts/site.js';
+
+  class Page extends Site {
+    state = { sec: 'accueil' };
+    renderVals() {
+      const s = this.state.sec;
+      const on = (k) => (s === k ? 'page' : undefined);
+      return {
+        navRef: this.navRef, v1: this.v1, v2: this.v2, v3: this.v3,
+        cur: { accueil: on('accueil'), projets: undefined, terrain: undefined, parcours: on('parcours'), certif: undefined },
+        cable: { parcours: '#E88BA6', terrain: '#8FD3CC' }[s] || '#F6DBC0',
+      };
+    }
+  }
+  new Page().start();
+</script>

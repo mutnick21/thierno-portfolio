@@ -1,0 +1,55 @@
+---
+/* Le panneau Enactus : trois cartes empilées (on clique pour faire passer
+   une carte devant), trois onglets et le texte de la carte choisie.
+   Sans photo autorisée, la carte « équipe » montre le logo d'Enactus et la
+   carte « certificat » une médaille dessinée. */
+import { Image } from 'astro:assets';
+import Fleche from './Fleche.astro';
+import logoEnactus from '../assets/logos/logo-enactus.png';
+import { enactusCartes } from '../data/experiences';
+---
+<div class="es">
+  <div class="ei" style="background: #FFFFFF" data-pos="0" data-bind="data-pos:e.p0" data-do="click:e.c0">
+    <Image class="ec" src={logoEnactus} loading="eager" alt="" widths={[400, 800]} sizes="(max-width: 900px) 80vw, 30vw" />
+  </div>
+  <div class="ei" style="background: var(--turquoise)" data-pos="1" data-bind="data-pos:e.p1" data-do="click:e.c1">
+    <svg class="eb" aria-hidden="true" viewBox="0 0 380 300">
+      <ellipse cx="190" cy="152" rx="122" ry="92" fill="none" stroke="#FFF6EE" stroke-width="16" />
+      <ellipse class="eau" cx="190" cy="152" rx="122" ry="92" fill="none" stroke="#190A12" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 17" />
+      <circle cx="68" cy="152" r="54" fill="#E88BA6" />
+      <g fill="none" stroke="#190A12" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M42 141c9-14 31-14 41 0c-10 14-32 14-41 0zM83 141l13-10v20z" /><path d="M53 139v.1" /></g>
+      <text x="68" y="182" text-anchor="middle" font-size="16.5" font-weight="700" fill="#190A12">Poissons</text>
+      <circle cx="190" cy="60" r="54" fill="#FFF6EE" />
+      <g stroke="#190A12" stroke-linecap="round" fill="#190A12"><path d="M172 50v.1M190 40v.1M208 52v.1M182 60v.1M199 62v.1" stroke-width="10" /></g>
+      <text x="190" y="91" text-anchor="middle" font-size="16.5" font-weight="700" fill="#190A12">Bactéries</text>
+      <circle cx="312" cy="152" r="54" fill="#F6DBC0" />
+      <g fill="none" stroke="#190A12" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M312 163v-24M312 147c-16 0-21-9-21-19c14 0 21 7 21 19zM312 141c0-12 7-18 20-18c0 11-6 18-20 18z" /></g>
+      <text x="312" y="182" text-anchor="middle" font-size="16.5" font-weight="700" fill="#190A12">Plantes</text>
+      <rect x="134" y="224" width="112" height="40" rx="20" fill="#190A12" />
+      <text x="190" y="250" text-anchor="middle" font-size="16.5" font-weight="700" fill="#FFF6EE">Eau filtrée</text>
+    </svg>
+  </div>
+  <div class="ei" style="background: var(--encre)" data-pos="2" data-bind="data-pos:e.p2" data-do="click:e.c2">
+    <svg class="eb" aria-hidden="true" viewBox="0 0 380 300">
+      <path d="M158 168 L132 268 L162 250 L180 280 L196 186 Z M222 168 L248 268 L218 250 L200 280 L184 186 Z" fill="#E88BA6" stroke="#190A12" stroke-width="6" stroke-linejoin="round" />
+      <circle cx="190" cy="120" r="84" fill="#F6DBC0" />
+      <circle cx="190" cy="120" r="60" fill="none" stroke="#190A12" stroke-width="7" />
+      <path d="M190 86 L200 108 L224 110 L206 126 L211 150 L190 138 L169 150 L174 126 L156 110 L180 108 Z" fill="#190A12" stroke="#190A12" stroke-width="4" stroke-linejoin="round" />
+    </svg>
+  </div>
+</div>
+<div class="ev" role="group" aria-label="À voir pour Enactus">
+  {enactusCartes.map((c, k) => (
+    <button type="button" class="eu" data-on={k === 0 ? '1' : '0'} aria-pressed={k === 0 ? 'true' : 'false'} data-bind={`data-on:e.o${k} aria-pressed:e.a${k}`} data-do={`click:e.c${k}`}>{c.onglet}</button>
+  ))}
+  <button type="button" class="ex" aria-label="Carte suivante" data-do="click:e.n"><Fleche /></button>
+</div>
+<div class="et" aria-live="polite">
+  {enactusCartes.map((c, k) => (
+    <div class="ej" data-on={k === 0 ? '1' : '0'} data-bind={`data-on:e.o${k}`}>
+      <p class="pt">{c.titre.map((m) => ('sup' in m ? <sup class="sup">{m.sup}</sup> : m.t))}</p>
+      <p class="ph">{c.texte.map((m) => ('sup' in m ? <sup class="sup">{m.sup}</sup> : m.t))}</p>
+      <a class="pb en" href={c.lien.href}>{c.lien.texte}<Fleche /></a>
+    </div>
+  ))}
+</div>

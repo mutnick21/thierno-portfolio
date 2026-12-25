@@ -1,0 +1,20 @@
+---
+/* Le panneau d'un club (sauf Enactus) : photo, ou logo tant que la photo
+   n'est pas autorisée, puis titre, texte et dates. */
+import { Image } from 'astro:assets';
+import type { Club } from '../data/experiences';
+
+interface Props { club: Club }
+const { club } = Astro.props;
+const p = club.panneau!;
+---
+<div class="pz kz">
+  {p.photo
+    ? <Image class="kf" src={p.photo.src} alt={p.photo.alt} widths={[600, 1200]} sizes="(max-width: 900px) 90vw, 40vw" style={`object-position: ${p.photo.position}`} />
+    : <span class="kl0" style={`background: ${club.fondLogo}`}><Image src={club.logo} loading="eager" alt="" widths={[300, 600]} sizes="(max-width: 900px) 60vw, 25vw" /></span>}
+</div>
+<div class="kt">
+  <p class="pt">{p.titre}</p>
+  <p class="ph">{p.texte}</p>
+  <ul class="kl">{p.lignes.map(([d, t]) => <li><span>{d}</span><span>{t}</span></li>)}</ul>
+</div>

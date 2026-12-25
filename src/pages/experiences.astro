@@ -1,0 +1,205 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Ligne from '../components/Ligne.astro';
+import Fleche from '../components/Fleche.astro';
+import EnactusPanneau from '../components/EnactusPanneau.astro';
+import ClubPanneau from '../components/ClubPanneau.astro';
+import AppelContact from '../components/AppelContact.astro';
+import { stage, clubs, enactus, aquatus, role } from '../data/experiences';
+import { couleurs, cv } from '../data/site';
+import '../styles/liste.css';
+import '../styles/experiences.css';
+
+/* les courbes des capteurs : n vagues sur 1600 px, qui défilent de 800 px */
+const courbe = (amp: number, n: number) => {
+  const w = 1600 / (2 * n);
+  return 'M0 24' + Array.from({ length: n }, () => `q${w / 2} -${amp} ${w} 0t${w} 0`).join('');
+};
+const ouvert = (k: number) => (k === 0 ? '1' : '0');
+---
+<Layout title="Expériences · Thierno Abdoulaye Sall" description="Expérience professionnelle et engagements associatifs de Thierno Abdoulaye Sall." page="experiences">
+  <section class="marges exp-tete">
+    <h1 data-in class="titre exp-h1">Expériences</h1>
+    <div class="dx" data-in>
+      <a href="#pro" style="background: var(--turquoise)"><span><b>Pro</b><span>{stage.carte}</span></span><Fleche /></a>
+      <a href="#sociales" style="background: var(--peche)"><span><b>Sociales</b><span>Quatre clubs de l’ESP, avec Enactus en tête</span></span><Fleche /></a>
+    </div>
+  </section>
+
+  <section id="pro" class="fe marges clair" style="background: var(--turquoise); color: var(--encre); padding-top: clamp(52px, 5.4vw, 92px); padding-bottom: clamp(96px, 9vw, 144px)">
+    <h2 class="titre pro-h2">{stage.nom}</h2>
+    <div class="q2" style="margin: clamp(28px, 3.4vw, 56px) 0 clamp(36px, 4.4vw, 72px)">
+      <p class="accroche">{stage.accroche}</p>
+      <div>
+        <p class="qp">{stage.texte}</p>
+        <div style="margin-top: 26px"><a class="bt bt-plein" href={stage.projet.href}>{stage.projet.texte}</a></div>
+      </div>
+    </div>
+    <div class="q2">
+      <div class="qz">
+        <svg class="qd" role="img" aria-label="Le pare-feu FortiWeb est placé entre Internet et l’application. Il laisse passer les visites normales et bloque les attaques." viewBox="0 0 640 440">
+          <path d="M90 210H560" stroke="#F6DBC0" stroke-width="24" />
+          <g class="wr" data-on="1" data-bind="data-on:r.o0"><g class="wa"><rect x="0" y="182" width="164" height="56" rx="28" fill="#8FD3CC" stroke="#190A12" stroke-width="4" /><text x="82" y="218" text-anchor="middle" font-size="22" font-weight="700" fill="#190A12">GET /accueil</text></g><g class="wv"><rect x="230" y="372" width="180" height="52" rx="26" fill="#190A12" /><text x="320" y="406" text-anchor="middle" font-size="24" font-weight="700" fill="#8FD3CC">Elle passe</text></g></g>
+          <g class="wr" data-on="0" data-bind="data-on:r.o1"><g class="wb"><rect x="22" y="182" width="142" height="56" rx="28" fill="#E88BA6" stroke="#190A12" stroke-width="4" /><text x="93" y="218" text-anchor="middle" font-size="22" font-weight="700" fill="#190A12">’ OR 1=1</text></g><g class="wv"><rect x="250" y="372" width="140" height="52" rx="26" fill="#190A12" /><text x="320" y="406" text-anchor="middle" font-size="24" font-weight="700" fill="#E88BA6">Bloquée</text></g></g>
+          <g class="wr" data-on="0" data-bind="data-on:r.o2"><g class="wb"><rect x="22" y="182" width="142" height="56" rx="28" fill="#E88BA6" stroke="#190A12" stroke-width="4" /><text x="93" y="218" text-anchor="middle" font-size="22" font-weight="700" fill="#190A12">&lt;script&gt;</text></g><g class="wv"><rect x="250" y="372" width="140" height="52" rx="26" fill="#190A12" /><text x="320" y="406" text-anchor="middle" font-size="24" font-weight="700" fill="#E88BA6">Bloquée</text></g></g>
+          <circle cx="68" cy="210" r="64" fill="#190A12" /><text x="68" y="218" text-anchor="middle" font-size="24" font-weight="700" fill="#FFF6EE">Internet</text>
+          <g fill="#190A12">
+            {[70, 182, 294].map((y) => <Fragment><rect x="282" y={y} width="33" height="46" rx="10" /><rect x="325" y={y} width="33" height="46" rx="10" /></Fragment>)}
+            {[126, 238].map((y) => <rect x="292" y={y} width="56" height="46" rx="10" />)}
+          </g>
+          <text x="320" y="46" text-anchor="middle" font-size="27" font-weight="800" fill="#190A12">FortiWeb</text>
+          <rect x="478" y="138" width="152" height="144" rx="26" fill="#190A12" /><path d="M478 172H630" stroke="#FFF6EE" stroke-width="4" /><path d="M500 155v.1M518 155v.1M536 155v.1" stroke="#FFF6EE" stroke-width="9" stroke-linecap="round" /><text x="554" y="236" text-anchor="middle" font-size="25" font-weight="700" fill="#FFF6EE">Le site</text>
+        </svg>
+      </div>
+      <ol class="ql">
+        {stage.requetes.map((q, k) => (
+          <li><button type="button" class="qb" data-on={ouvert(k)} aria-pressed={k === 0 ? 'true' : 'false'} data-bind={`data-on:r.o${k} aria-pressed:r.a${k}`} data-do={`click:r.c${k} mouseenter:r.c${k}`}><span class="qt">{q.titre}</span><span class="qx">{q.texte}</span></button></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="lg fe" id="sociales" style="background: var(--aubergine); color: var(--blanc); overflow: clip">
+    <div class="lg-g">
+      <h2 class="titre soc-h2">Expériences sociales</h2>
+      <ol data-in>
+        {clubs.map((c, i) => (
+          <li>
+            <Ligne index={i} couleur={cv(c.couleur)} titre={c.nom} sousTitre={c.role} droite={c.periode} decouvrir balise="role">
+              <span slot="icone" class="lg0" style={`background: ${c.fondLogo}`}><Image src={c.logo} loading="eager" alt="" widths={[132, 264]} sizes="132px" /></span>
+            </Ligne>
+            <div class="mo" style={`background: ${couleurs[c.couleur]}; color: var(--encre)`} data-on={ouvert(i)} data-bind={`data-on:on.p${i}`}>
+              {i === 0 ? <EnactusPanneau /> : <ClubPanneau club={c} />}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div class="pan" data-in>
+      {clubs.map((c, i) => (
+        <div class="pv" style={`background: ${couleurs[c.couleur]}; color: var(--encre)`} data-on={ouvert(i)} data-bind={`data-on:on.p${i}`}>
+          {i === 0 ? <EnactusPanneau /> : <ClubPanneau club={c} />}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="enactus" class="fe marges clair" style="background: var(--blanc); color: var(--encre); padding-top: clamp(52px, 5.4vw, 92px); padding-bottom: clamp(96px, 9vw, 144px)">
+    <h2 class="titre enactus-h2">Enactus, c’est quoi ?</h2>
+    <div class="q2" style="margin-top: clamp(28px, 3.4vw, 56px)">
+      <p class="accroche">{enactus.accroche}</p>
+      <div>{enactus.textes.map((t) => <p class="qp">{t}</p>)}</div>
+    </div>
+    <ol class="rs">{enactus.etapes.map(([n, x]) => <li><span class="rn">{n}</span><span class="rx">{x}</span></li>)}</ol>
+    <h2 class="titre nos-projets">Nos projets</h2>
+    <ul class="rp">
+      {enactus.projets.map((p) => (
+        <li>
+          <svg class="lp" aria-hidden="true" viewBox="0 0 56 56" style={`--c: ${cv(p.couleur)}`} set:html={p.icone} />
+          <h3>{p.nom}</h3>
+          <div><p>{p.texte}</p>{p.lien && <a class="pb" href={p.lien}>Lire la suite<Fleche /></a>}</div>
+        </li>
+      ))}
+    </ul>
+    <div style="margin-top: clamp(32px, 3.4vw, 56px)"><a class="bt bt-creux" href={enactus.site.href}>{enactus.site.texte}</a></div>
+  </section>
+
+  <section id="aquatus" class="fe marges clair" style="background: var(--turquoise); color: var(--encre); padding-top: clamp(52px, 5.4vw, 92px); padding-bottom: clamp(96px, 9vw, 144px)">
+    <h2 class="titre aquatus-h2">Aquatus</h2>
+    <div class="q2" style="margin: clamp(28px, 3.4vw, 56px) 0 clamp(36px, 4.4vw, 72px)">
+      <p class="accroche">{aquatus.accroche}</p>
+      <div>{aquatus.textes.map((t) => <p class="qp">{t}</p>)}</div>
+    </div>
+    <div class="q2">
+      <div class="qz">
+        <svg class="qd" role="img" aria-label="L’eau circule en boucle : des poissons aux bactéries, puis aux plantes, et revient filtrée aux poissons" viewBox="8 0 624 462">
+          <ellipse cx="320" cy="250" rx="200" ry="146" fill="none" stroke="#8FD3CC" stroke-width="28" />
+          <ellipse class="eau" cx="320" cy="250" rx="200" ry="146" fill="none" stroke="#190A12" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 29" />
+          <g transform="translate(120 250)"><g class="qn" data-on="1" data-bind="data-on:q.o0" data-do="click:q.c0"><circle r="92" fill="#E88BA6" stroke="#190A12" /><g fill="none" stroke="#190A12" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M-46-26c15-24 53-24 70 0c-17 24-55 24-70 0zM24-26l23-18v36z" /><path d="M-27-30v.1" /></g><text y="46" text-anchor="middle" font-size="27" font-weight="700" fill="#190A12">Poissons</text></g></g>
+          <g transform="translate(320 104)"><g class="qn" data-on="0" data-bind="data-on:q.o1" data-do="click:q.c1"><circle r="92" fill="#8FD3CC" stroke="#190A12" /><g fill="#190A12" stroke="#190A12" stroke-width="17" stroke-linecap="round"><path d="M-30-30v.1M0-48v.1M31-28v.1M-13-13v.1M15-10v.1" /></g><text y="46" text-anchor="middle" font-size="27" font-weight="700" fill="#190A12">Bactéries</text></g></g>
+          <g transform="translate(520 250)"><g class="qn" data-on="0" data-bind="data-on:q.o2" data-do="click:q.c2"><circle r="92" fill="#F6DBC0" stroke="#190A12" /><g fill="none" stroke="#190A12" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M0 4v-36M0-22c-27 0-36-15-36-32c24 0 36 12 36 32zM0-32c0-20 12-30 34-30c0 18-10 30-34 30z" /></g><text y="46" text-anchor="middle" font-size="27" font-weight="700" fill="#190A12">Plantes</text></g></g>
+          <rect x="226" y="366" width="188" height="62" rx="31" fill="#190A12" /><text x="320" y="406" text-anchor="middle" font-size="27" font-weight="700" fill="#FFF6EE">Eau filtrée</text>
+        </svg>
+      </div>
+      <ol class="ql">
+        {aquatus.etapes.map((q, k) => (
+          <li><button type="button" class="qb" data-on={ouvert(k)} aria-pressed={k === 0 ? 'true' : 'false'} data-bind={`data-on:q.o${k} aria-pressed:q.a${k}`} data-do={`click:q.c${k} mouseenter:q.c${k}`}><span class="qt">{q.titre}</span><span class="qx">{q.texte}</span></button></li>
+        ))}
+      </ol>
+    </div>
+    <div class="qk">
+      <p class="accroche prix">2<sup class="sup">e</sup> prix au concours Polytech’Innovation 2025, parmi dix projets sélectionnés.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px">
+        {aquatus.articles.map((a) => <a class:list={['bt', a.plein ? 'bt-plein' : 'bt-creux']} href={a.href}>{a.texte}</a>)}
+      </div>
+    </div>
+  </section>
+
+  <section id="role" class="fe marges clair" style="background: var(--rose); color: var(--encre); padding-top: clamp(52px, 5.4vw, 92px); padding-bottom: clamp(96px, 9vw, 144px)">
+    <div class="q2" style="align-items: center">
+      <div>
+        <h2 class="titre role-h2">{role.titre}</h2>
+        <p class="qp" style="margin-top: clamp(20px, 2vw, 32px)">{role.texte}</p>
+      </div>
+      <ul class="qm">
+        {role.mesures.map((m) => (
+          <li><span>{m.nom}</span><svg aria-hidden="true" viewBox="0 0 800 48" preserveAspectRatio="none"><path class="qo" style={`animation-duration: ${m.duree}s`} d={courbe(m.amp, m.n)} fill="none" stroke="#190A12" stroke-width="4" vector-effect="non-scaling-stroke" /></svg></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <AppelContact />
+</Layout>
+
+<style>
+  .exp-tete { background: var(--aubergine); padding-top: clamp(24px, 2.6vw, 44px); padding-bottom: clamp(88px, 7.4vw, 120px) }
+  .exp-h1 { margin-left: -.03em; line-height: .86; font-size: clamp(44px, 14.6vw, 270px); color: var(--blanc) }
+  .pro-h2 { margin-left: -.02em; line-height: .86; font-size: clamp(50px, 9.6vw, 176px); text-wrap: balance }
+  .soc-h2 { padding: clamp(40px, 4.4vw, 72px) 0 clamp(28px, 2.6vw, 44px); font-size: clamp(44px, 5.9vw, 104px); color: var(--blanc) }
+  .enactus-h2 { line-height: .88; font-size: clamp(56px, 10.4vw, 188px); margin-left: -.03em }
+  .nos-projets { margin-top: clamp(64px, 7vw, 116px); font-size: clamp(42px, 5.6vw, 98px) }
+  .aquatus-h2 { font-size: clamp(72px, 15vw, 270px); line-height: .82; margin-left: -.03em; text-wrap: balance }
+  .prix { font-size: clamp(26px, 2.5vw, 42px); line-height: 1.05; max-width: 17em }
+  .role-h2 { font-size: clamp(42px, 5.6vw, 98px); text-wrap: balance }
+</style>
+
+<script>
+  import { Site } from '../scripts/site.js';
+
+  /* vu : club ouvert · en : carte Enactus devant · et : étape Aquatus ·
+     rq : requête FortiWeb (repris de maquette/js/experiences.js) */
+  class Page extends Site {
+    state = { vu: 0, en: 0, et: 0, rq: 0 };
+    renderVals() {
+      const on = {}, ex = {}, pick = {}, hov = {};
+      for (let k = 0; k < 4; k++) {
+        const v = this.state.vu === k;
+        on['p' + k] = v ? '1' : '0';
+        ex['p' + k] = v ? 'true' : 'false';
+        pick['p' + k] = () => { clearTimeout(this.tard); this.setState({ vu: k }); };
+        hov['p' + k] = () => { clearTimeout(this.tard); if (window.matchMedia('(min-width: 901px)').matches) this.tard = setTimeout(() => this.setState({ vu: k }), 140); };
+      }
+      const e = {};
+      for (let k = 0; k < 3; k++) {
+        const v = this.state.en === k;
+        e['o' + k] = v ? '1' : '0'; e['a' + k] = v ? 'true' : 'false';
+        e['c' + k] = () => this.setState({ en: k });
+        e['p' + k] = String((k - this.state.en + 3) % 3);
+      }
+      e.n = () => this.setState({ en: (this.state.en + 1) % 3 });
+      const choix = (cle) => {
+        const o = {};
+        for (let k = 0; k < 3; k++) {
+          const v = this.state[cle] === k;
+          o['o' + k] = v ? '1' : '0'; o['a' + k] = v ? 'true' : 'false';
+          o['c' + k] = () => this.setState({ [cle]: k });
+        }
+        return o;
+      };
+      return { e, q: choix('et'), r: choix('rq'), on, ex, pick, hov, out: () => clearTimeout(this.tard), navRef: this.navRef, v1: this.v1, v2: this.v2, v3: this.v3 };
+    }
+  }
+  new Page().start();
+</script>
