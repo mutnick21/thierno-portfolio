@@ -26,7 +26,7 @@ export const couleurs = {
   aubergine: '#0E0E10',
   peche: '#F0EDE6',
   rose: '#9EAEFF',
-  turquoise: '#2FB9B6',
+  turquoise: '#B9C7A5',
   blanc: '#F3F3F6',
 } as const;
 
