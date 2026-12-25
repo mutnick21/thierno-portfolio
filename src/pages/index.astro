@@ -18,7 +18,7 @@ const trace = 'M-90 250 L215 250 C280 250 270 200 335 200 L480 200 C545 200 540 
   <section id="accueil" class="marges accueil">
     <div class="stk accueil-grille">
       <div class="accueil-texte">
-        <h1 class="titre accueil-titre"><span data-in>Réseaux,</span><span data-in>télécoms</span><span data-in>et cybersécurité.</span></h1>
+        <h1 class="titre accueil-titre"><span data-in>Informatique,</span><span data-in>réseaux et</span><span data-in>télécommunications.</span></h1>
         <p data-in class="accueil-nom">{site.name}</p>
         <p data-in class="accueil-role">Élève ingénieur en Informatique,<br />option Réseaux et Télécommunications <span class="insec">à l’ESP Dakar</span></p>
         <div data-in class="accueil-boutons">
@@ -115,7 +115,8 @@ const trace = 'M-90 250 L215 250 C280 250 270 200 335 200 L480 200 C545 200 540 
   .accueil { position: relative; padding-top: clamp(32px, 3.6vw, 56px); padding-bottom: clamp(48px, 7vw, 112px); overflow: hidden }
   .accueil-grille { position: relative; display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); align-items: center }
   .accueil-texte { position: relative; z-index: 1 }
-  .accueil-titre { font-size: var(--t-hero); color: var(--blanc); font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; line-height: 1.04 }
+  /* « télécommunications. » fait environ 7,3 fois la taille du texte : sur téléphone, le titre rétrécit pour que ce mot tienne entier */
+  .accueil-titre { font-size: min(var(--t-hero), calc((100vw - 2 * var(--marge)) / 7.4)); color: var(--blanc); font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; line-height: 1.04 }
   .accueil-titre span { display: block }
   .accueil-nom { margin: clamp(26px, 2.8vw, 42px) 0 0; font-size: var(--t-3); color: var(--peche); font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; line-height: 1.04 }
   .accueil-role { margin: 10px 0 28px; font-size: var(--t-lead); line-height: 1.35; font-weight: 600 }
