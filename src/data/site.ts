@@ -15,7 +15,7 @@ export const socials = {
 } as const;
 
 /* le CV, déjà proposé par l'ancien site (public/cv.pdf) */
-export const cvPdf = { href: '/cv.pdf', poids: 'PDF, 52 Ko' } as const;
+export const cvPdf = { href: '/cv.pdf' } as const;
 
 export const mailtoHref = `mailto:${site.email}`;
 

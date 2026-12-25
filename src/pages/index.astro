@@ -25,7 +25,7 @@ const trace = 'M-90 250 L215 250 C280 250 270 200 335 200 L480 200 C545 200 540 
         <div data-in class="accueil-boutons">
           <a class="bt accueil-b1" href="/projets/">Voir mes projets</a>
           <a class="bt accueil-b2" href="#contact">M’écrire</a>
-          <a class="accueil-cv" href={cvPdf.href} target="_blank" rel="noopener" data-astro-prefetch="false">Télécharger le CV<span class="sr"> ({cvPdf.poids}, nouvel onglet)</span></a>
+          <a class="accueil-cv" href={cvPdf.href} target="_blank" rel="noopener" data-astro-prefetch="false">Télécharger le CV<span class="sr"> (PDF, nouvel onglet)</span></a>
         </div>
       </div>
       <div class="arc">
@@ -95,14 +95,14 @@ const trace = 'M-90 250 L215 250 C280 250 270 200 335 200 L480 200 C545 200 540 
         <p class="contact-texte">Un projet, une collaboration ou une question sur les réseaux&nbsp;?</p>
         <div class="contact-boutons">
           <a class="bt contact-bt" href={mailtoHref}>M’écrire <Fleche /></a>
-          <a class="bt contact-cv" href={cvPdf.href} target="_blank" rel="noopener" data-astro-prefetch="false">Télécharger le CV<span class="sr"> ({cvPdf.poids}, nouvel onglet)</span></a>
+          <a class="bt contact-cv" href={cvPdf.href} target="_blank" rel="noopener" data-astro-prefetch="false">Télécharger le CV<span class="sr"> (PDF, nouvel onglet)</span></a>
         </div>
       </div>
       <ul class="canaux" aria-label="Me joindre">
         <li><a href={mailtoHref}><span class="canal">E-mail</span> <span class="valeur">{site.email}</span><Fleche /></a></li>
         <li><a class="ext" href={socials.linkedin} target="_blank" rel="noopener"><span class="canal">LinkedIn</span> <span class="valeur">{site.name}</span><Fleche /><span class="sr"> (nouvel onglet)</span></a></li>
         <li><a class="ext" href={socials.github} target="_blank" rel="noopener"><span class="canal">GitHub</span> <span class="valeur">{court(socials.github)}</span><Fleche /><span class="sr"> (nouvel onglet)</span></a></li>
-        <li><a class="ext" href={cvPdf.href} target="_blank" rel="noopener" data-astro-prefetch="false"><span class="canal">CV</span> <span class="valeur">{cvPdf.poids}</span><Fleche /><span class="sr"> (nouvel onglet)</span></a></li>
+        <li><a class="ext" href={cvPdf.href} target="_blank" rel="noopener" data-astro-prefetch="false"><span class="canal">CV</span> <span class="valeur">Télécharger le PDF</span><Fleche /><span class="sr"> (nouvel onglet)</span></a></li>
       </ul>
     </div>
     <footer class="pied">
