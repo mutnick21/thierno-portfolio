@@ -53,19 +53,45 @@ const trace = 'M-90 250 L215 250 C280 250 270 200 335 200 L480 200 C545 200 540 
     </span>
   </a>
 
-  <a id="terrain" class="fe lien-feuille marges feuille-lien feuille-turquoise" href="/experiences/" data-fond="#0E0E10">
-    <h2 class="titre grand">Expériences</h2>
-    <span class="hg ht">
-      <span class="lig hc"><svg class="hp hs" aria-hidden="true" viewBox="0 0 56 56" style="--c: var(--peche)" set:html={iconeFortiweb} /><span>{stage.nom}</span><span class="hy">{stage.resume}</span></span>
-      {clubs.map((c, i) => (
-        <span class="lig hc">
-          <span class="hl" style={`background: ${c.fondLogo}`}><Image src={c.logo} alt="" widths={[150, 300]} sizes="150px" /></span>
-          <span>{c.nom}</span>
-          <span class="hy">{i === 0 ? `${c.role}, ${c.periode}` : c.periode}</span>
-        </span>
-      ))}
-    </span>
-  </a>
+  <section id="terrain" class="fe marges feuille-lien feuille-turquoise" data-fond="#0E0E10">
+    <div class="xp-tete">
+      <h2 class="titre grand" id="xp-titre">Expériences</h2>
+      <div class="xp-onglets" role="tablist" aria-labelledby="xp-titre">
+        <button class="xp-o" type="button" role="tab" id="xp-o-pro" aria-controls="xp-pro" aria-selected="true" tabindex="0" data-bind="aria-selected:xp.pro.sel tabindex:xp.pro.tab" data-do="click:xp.pro.choisir keydown:xp.touche"><span>Pro</span> <span class="xp-n">1</span></button>
+        <button class="xp-o" type="button" role="tab" id="xp-o-soc" aria-controls="xp-soc" aria-selected="false" tabindex="-1" data-bind="aria-selected:xp.soc.sel tabindex:xp.soc.tab" data-do="click:xp.soc.choisir keydown:xp.touche">Sociales <span class="xp-n">{clubs.length}</span></button>
+      </div>
+    </div>
+
+    <div class="xp-pan" id="xp-pro" role="tabpanel" aria-labelledby="xp-o-pro" data-bind="hidden:xp.pro.cache">
+      <h3 class="xp-h3">Expériences professionnelles</h3>
+      <ul class="xp-liste">
+        <li>
+          <a class="xp-l" href="/experiences/#pro">
+            <span class="xp-logo xp-ic"><svg aria-hidden="true" viewBox="0 0 56 56" style="--c: var(--peche)" set:html={iconeFortiweb} /></span>
+            <span class="xp-txt"><span class="xp-nom">{stage.nom}</span> <span class="xp-meta">{stage.resume}</span></span>
+            <Fleche />
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="xp-pan" id="xp-soc" role="tabpanel" aria-labelledby="xp-o-soc" data-bind="hidden:xp.soc.cache">
+      <h3 class="xp-h3">Expériences sociales</h3>
+      <ul class="xp-liste">
+        {clubs.map((c) => (
+          <li>
+            <a class="xp-l" href={c.id === 'enactus' ? '/experiences/#enactus' : '/experiences/#sociales'}>
+              <span class="xp-logo" style={`background: ${c.fondLogo}`}><Image src={c.logo} alt="" widths={[64, 128]} sizes="64px" /></span>
+              <span class="xp-txt"><span class="xp-nom">{c.nom}</span> <span class="xp-meta">{c.role}, {c.periode}</span></span>
+              <Fleche />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <a class="xp-tout" href="/experiences/">Voir toutes les expériences <Fleche /></a>
+  </section>
 
   <section id="parcours" class="fe marges parcours">
     <h2 class="titre grand">Parcours</h2>
@@ -132,6 +158,47 @@ const trace = 'M-90 250 L215 250 C280 250 270 200 335 200 L480 200 C545 200 540 
   .feuille-lien { padding-top: clamp(64px, 7vw, 112px); padding-bottom: clamp(96px, 9vw, 152px); color: var(--encre) }
   .feuille-peche { background: var(--peche) }
   .feuille-turquoise { background: var(--turquoise) }
+  /* Expériences : le visiteur choisit Pro ou Sociales, une ligne compacte par expérience */
+  .xp-tete { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(20px, 2vw, 28px) }
+  .xp-onglets { display: none; gap: 4px; padding: 4px; border-radius: 999px; background: #1212150f; box-shadow: inset 0 0 0 1px #12121526 }
+  :global(.js) .xp-onglets { display: inline-flex }
+  .xp-o { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border: 0; border-radius: 999px; background: transparent; color: var(--encre); font: 600 16px/1 var(--sans); cursor: pointer; transition: background .25s, color .25s }
+  .xp-o:hover { background: #1212151a }
+  .xp-o[aria-selected="true"] { background: var(--encre); color: var(--turquoise) }
+  .xp-o:focus-visible { outline: 2px solid var(--encre); outline-offset: 2px }
+  .xp-n { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: #12121522; font-size: 13px; font-variant-numeric: tabular-nums }
+  .xp-o[aria-selected="true"] .xp-n { background: #B9C7A533 }
+  .xp-pan { margin-top: clamp(28px, 3.4vw, 52px) }
+  .xp-pan[hidden] { display: none }
+  .xp-h3 { margin: 0 0 12px; font-size: var(--t-petit); font-weight: 600; letter-spacing: .1em; text-transform: uppercase }
+  :global(.js) .xp-h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+  .xp-liste { list-style: none; margin: 0; padding: 0; border-top: 1px solid #12121533 }
+  .xp-liste li { border-bottom: 1px solid #12121533 }
+  .xp-l { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 20px; padding: 16px 0; color: var(--encre); text-decoration: none }
+  .xp-logo { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 18px; overflow: hidden; flex: none }
+  .xp-logo img { display: block; width: 100%; height: 100%; padding: 8px; box-sizing: border-box; object-fit: contain }
+  .xp-ic { background: var(--encre) }
+  .xp-ic svg { width: 100%; height: 100%; fill: none; stroke: var(--c); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round }
+  .xp-ic svg :global(.p) { fill: var(--c); stroke: none }
+  .xp-txt { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 24px }
+  .xp-nom { font-family: var(--serif); font-size: var(--t-3); line-height: 1.15; transition: transform .35s var(--ease) }
+  .xp-meta { font-size: var(--t-petit); color: #2b2f26 }
+  .xp-l :global(.fl) { width: 20px; height: 20px; transition: transform .35s var(--ease) }
+  .xp-l:hover .xp-nom { transform: translateX(6px) }
+  .xp-l:hover :global(.fl) { transform: translateX(4px) }
+  .xp-l:focus-visible, .xp-tout:focus-visible { outline: 2px solid var(--encre); outline-offset: 4px }
+  .xp-tout { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 28px; font-weight: 600; color: var(--encre); text-underline-offset: 5px }
+  .xp-tout :global(.fl) { width: 18px; height: 18px }
+  @media (max-width: 760px) {
+    .xp-o { min-height: 44px; padding: 0 16px; font-size: 15px }
+    .xp-l { gap: 14px; padding: 12px 0 }
+    .xp-logo { width: 44px; height: 44px; border-radius: 12px }
+    .xp-logo img { padding: 5px }
+    .xp-txt { display: block }
+    .xp-nom, .xp-meta { display: block }
+    .xp-nom { font-size: 20px }
+    .xp-meta { margin-top: 2px; font-size: 13px; line-height: 1.35 }
+  }
   .grand { font-size: var(--t-1); font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; line-height: 1.04 }
 
   .parcours { background: var(--aubergine); padding-top: clamp(64px, 8vw, 128px); padding-bottom: clamp(56px, 7vw, 112px); overflow: hidden }
@@ -179,12 +246,29 @@ const trace = 'M-90 250 L215 250 C280 250 270 200 335 200 L480 200 C545 200 540 
   import { Site } from '../scripts/site.js';
 
   class Page extends Site {
-    state = { sec: 'accueil' };
+    state = { sec: 'accueil', xp: 'pro' };
+    /* onglets Pro / Sociales : flèches, Début et Fin changent d'onglet */
+    toucheXp = (e) => {
+      const ordre = ['pro', 'soc'];
+      const i = ordre.indexOf(this.state.xp);
+      const cible = { ArrowRight: ordre[(i + 1) % 2], ArrowLeft: ordre[(i + 1) % 2], Home: 'pro', End: 'soc' }[e.key];
+      if (!cible) return;
+      e.preventDefault();
+      this.setState({ xp: cible });
+      document.getElementById(`xp-o-${cible}`).focus();
+    };
     renderVals() {
       const s = this.state.sec;
       const on = (k) => (s === k ? 'page' : undefined);
+      const onglet = (k) => ({
+        sel: String(this.state.xp === k),
+        tab: this.state.xp === k ? '0' : '-1',
+        cache: this.state.xp === k ? undefined : '',
+        choisir: () => this.setState({ xp: k }),
+      });
       return {
         navRef: this.navRef,
+        xp: { pro: onglet('pro'), soc: onglet('soc'), touche: this.toucheXp },
         cur: { accueil: on('accueil'), projets: undefined, terrain: undefined, parcours: on('parcours'), certif: undefined },
         cable: { parcours: '#9EAEFF', terrain: '#B9C7A5' }[s] || '#F0EDE6',
       };

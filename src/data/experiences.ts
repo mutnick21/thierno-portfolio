@@ -15,9 +15,11 @@ import logoPresse from '../assets/logos/logo-club-presse.png';
 
 export const stage = {
   nom: 'Sesam Informatics',
-  resume: 'Stage en sécurité web, 2024',
-  carte: 'Mon stage en sécurité web chez Sesam Informatics',
-  accroche: 'Mon stage en sécurité web, en 2024, autour du pare-feu FortiWeb.',
+  intitule: 'Stage en sécurité',
+  periode: '27 mai 2024 – 31 juillet 2024',
+  sujet: 'Sécurisation des applications web : étude et mise en place d’une solution WAF ; cas du FortiWeb',
+  resume: 'Stage en sécurité, 27 mai 2024 – 31 juillet 2024',
+  carte: 'Mon stage en sécurité chez Sesam Informatics',
   texte: 'Une application en ligne reçoit des requêtes de tout Internet, y compris des attaques. FortiWeb se place devant elle et examine chaque requête avant de la laisser entrer.',
   projet: { href: '/projets/#fortiweb', texte: 'Voir le projet Pare-feu FortiWeb' },
   requetes: [

@@ -30,7 +30,12 @@ const ouvert = (k: number) => (k === 0 ? '1' : '0');
   <section id="pro" class="fe marges clair" style="background: var(--turquoise); color: var(--encre); padding-top: clamp(52px, 5.4vw, 92px); padding-bottom: clamp(96px, 9vw, 144px)">
     <h2 class="titre pro-h2">{stage.nom}</h2>
     <div class="q2" style="margin: clamp(28px, 3.4vw, 56px) 0 clamp(36px, 4.4vw, 72px)">
-      <p class="accroche">{stage.accroche}</p>
+      <dl class="fiche">
+        <div><dt>Entreprise</dt><dd>{stage.nom}</dd></div>
+        <div><dt>Poste</dt><dd>{stage.intitule}</dd></div>
+        <div><dt>Période</dt><dd>{stage.periode}</dd></div>
+        <div><dt>Sujet</dt><dd class="fiche-sujet">{stage.sujet}</dd></div>
+      </dl>
       <div>
         <p class="qp">{stage.texte}</p>
         <div style="margin-top: 26px"><a class="bt bt-plein" href={stage.projet.href}>{stage.projet.texte}</a></div>
@@ -156,6 +161,12 @@ const ouvert = (k: number) => (k === 0 ? '1' : '0');
 <style>
   .exp-tete { background: var(--aubergine); padding-top: clamp(24px, 2.6vw, 44px); padding-bottom: clamp(88px, 7.4vw, 120px) }
   .exp-h1 { margin-left: -.03em; font-size: var(--t-1); color: var(--blanc); font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; line-height: 1.04 }
+  .fiche { margin: 0; border-top: 1px solid #12121533 }
+  .fiche div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid #12121533 }
+  .fiche dt { font-size: var(--t-petit); font-weight: 600; letter-spacing: .04em; color: #2b2f26; padding-top: .2em }
+  .fiche dd { margin: 0; font-weight: 600 }
+  .fiche .fiche-sujet { font-family: var(--serif); font-weight: 400; font-size: var(--t-3); line-height: 1.15; text-wrap: balance }
+  @media (max-width: 560px) { .fiche div { grid-template-columns: minmax(0, 1fr) } }
   .pro-h2 { margin-left: -.02em; font-size: var(--t-2); text-wrap: balance; font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; line-height: 1.04 }
   .soc-h2 { padding: clamp(40px, 4.4vw, 72px) 0 clamp(28px, 2.6vw, 44px); font-size: var(--t-2); color: var(--blanc); font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; line-height: 1.04 }
   .enactus-h2 { font-size: var(--t-2); margin-left: -.03em; font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; line-height: 1.04 }

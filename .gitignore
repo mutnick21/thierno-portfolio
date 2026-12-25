@@ -13,3 +13,6 @@ dist/
 .DS_Store
 .vscode/*
 !.vscode/extensions.json
+
+# rapports de projet : sources privées des animations, jamais publiés
+/rapports/
