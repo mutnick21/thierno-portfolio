@@ -54,7 +54,7 @@ const trace = 'M-90 250 L215 250 C280 250 270 200 335 200 L480 200 C545 200 540 
     <span class="hg ht">
       <span class="lig hc"><svg class="hp hs" aria-hidden="true" viewBox="0 0 56 56" style="--c: var(--peche)" set:html={iconeFortiweb} /><span>{stage.nom}</span><span class="hy">{stage.resume}</span></span>
       {clubs.map((c, i) => (
-        <span class:list={['lig hc', { he: i === 0 }]}>
+        <span class="lig hc">
           <span class="hl" style={`background: ${c.fondLogo}`}><Image src={c.logo} alt="" widths={[150, 300]} sizes="150px" /></span>
           <span>{c.nom}</span>
           <span class="hy">{i === 0 ? `${c.role}, ${c.periode}` : c.periode}</span>
