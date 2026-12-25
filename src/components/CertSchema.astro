@@ -1,0 +1,64 @@
+---
+/* Les schémas animés des certifications, repris de la maquette. Les câbles
+   colorés portent un flux de points (classe .flux). */
+import type { Certification } from '../data/certifications';
+import { couleurs } from '../data/site';
+
+interface Props { cert: Certification }
+const { cert } = Astro.props;
+const E = '#190A12', B = couleurs.blanc, P = couleurs.peche, R = couleurs.rose, T = couleurs.turquoise;
+
+/* un câble : tracé épais coloré + points qui défilent */
+const cable = (d: string, c: string) => ({ d, c });
+const cables: Record<Certification['id'], { d: string; c: string }[]> = {
+  essentials: [
+    cable('M130 110 C230 110 220 230 320 230', P),
+    cable('M130 350 C230 350 220 230 320 230', R),
+    cable('M320 230 H520', T),
+  ],
+  cybersecurity: [
+    cable('M40 130 H250', R), cable('M40 230 H250', R), cable('M40 330 H250', R),
+    cable('M400 230 H600', T),
+  ],
+  hcia: [
+    cable('M320 90 C320 170 180 140 180 225', T), cable('M320 90 C320 170 460 140 460 225', R),
+    cable('M180 225 L92 370', T), cable('M180 225 L244 370', T),
+    cable('M460 225 L396 370', R), cable('M460 225 L548 370', R),
+  ],
+};
+const traits = { fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } as const;
+---
+<svg style={`background: ${couleurs[cert.fondSchema]}`} role="img" aria-label={cert.schema} viewBox="0 0 640 460">
+  {cables[cert.id].map((k) => (
+    <Fragment>
+      <path d={k.d} fill="none" stroke={k.c} stroke-width="18" stroke-linecap="round" />
+      <path class="flux" d={k.d} fill="none" stroke={E} stroke-width="5" stroke-linecap="round" stroke-dasharray="1 23" />
+    </Fragment>
+  ))}
+
+  {cert.id === 'essentials' && (
+    <Fragment>
+      <g transform="translate(130 110)"><rect x="-58" y="-50" width="116" height="100" rx="28" fill={E} /><g stroke={B} stroke-width="7" {...traits}><rect x="-28" y="-24" width="56" height="36" rx="5" /><path d="M-38 24H38" /></g></g>
+      <g transform="translate(130 350)"><rect x="-58" y="-50" width="116" height="100" rx="28" fill={E} /><g stroke={B} stroke-width="7" {...traits}><rect x="-17" y="-32" width="34" height="64" rx="8" /><path d="M-3 20h6" /></g></g>
+      <g transform="translate(320 230)"><rect x="-58" y="-50" width="116" height="100" rx="28" fill={E} /><g stroke={B} stroke-width="7" {...traits}><rect x="-36" y="2" width="72" height="26" rx="8" /><path d="M-18 15v.1M0 15v.1M20 2V-28M-6-18a14 14 0 0 1 0 0" /></g></g>
+      <g transform="translate(530 230)"><circle r="68" fill={E} /><g stroke={B} stroke-width="7" {...traits}><circle r="36" /><path d="M-36 0H36M0-36c-20 20-20 52 0 72M0-36c20 20 20 52 0 72" /></g></g>
+    </Fragment>
+  )}
+
+  {cert.id === 'cybersecurity' && (
+    <Fragment>
+      <path d="M320 58 L444 104 V218 C444 304 392 364 320 400 C248 364 196 304 196 218 V104 Z" fill={E} stroke={B} stroke-width="14" stroke-linejoin="round" />
+      <g stroke={B} stroke-width="7" {...traits} transform="translate(320 226) scale(1.5)"><rect x="-32" y="-8" width="64" height="46" rx="10" /><path d="M-19-8v-14a19 19 0 0 1 38 0v14M0 10v10" /></g>
+    </Fragment>
+  )}
+
+  {cert.id === 'hcia' && (
+    <Fragment>
+      <g transform="translate(320 90)"><rect x="-62" y="-56" width="124" height="112" rx="28" fill={E} /><g stroke={B} stroke-width="7" {...traits}><path d="M0-32V32M-32 0H32M-9-23l9-10 9 10M-9 23l9 10 9-10M-23-9l-10 9 10 9M23-9l10 9-10 9" /></g></g>
+      {[180, 460].map((x) => (
+        <g transform={`translate(${x} 225)`}><rect x="-64" y="-42" width="128" height="84" rx="28" fill={E} /><g stroke={B} stroke-width="7" {...traits}><path d="M-34-10H30M18-22l13 12-13 12M34 14H-30M-18 2l-13 12 13 12" /></g></g>
+      ))}
+      {[[92, T], [244, T], [396, R], [548, R]].map(([x, c]) => <circle cx={x} cy="370" r="34" fill={c} stroke={E} stroke-width="9" />)}
+    </Fragment>
+  )}
+</svg>

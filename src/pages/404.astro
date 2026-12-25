@@ -1,14 +1,27 @@
 ﻿---
 import Layout from '../layouts/Layout.astro';
 ---
-<Layout title="Page introuvable — Thierno Abdoulaye Sall" description="Cette page n'existe pas ou a été déplacée.">
-  <section aria-labelledby="nf-title" class="container-page pt-40 pb-32 md:pt-52 md:pb-40">
-    <p class="eyebrow">Erreur 404</p>
-    <h1 id="nf-title" class="section-title mt-5">Paquet perdu<br />en route.</h1>
-    <p class="lead mt-6 max-w-lg">Cette page n'existe pas ou a été déplacée. Le reste du réseau, lui, répond.</p>
-    <div class="flex flex-wrap gap-3 mt-10">
-      <a href="/" class="btn-primary">Retour à l'accueil</a>
-      <a href="/projets/" class="btn-ghost">Voir les projets</a>
+<Layout title="Page introuvable · Thierno Abdoulaye Sall" description="Cette page n'existe pas ou a été déplacée." page="aucune">
+  <section class="marges introuvable">
+    <p data-in class="erreur">Erreur 404</p>
+    <h1 data-in class="titre introuvable-h1">Paquet perdu en route.</h1>
+    <p data-in class="introuvable-texte">Cette page n'existe pas ou a été déplacée. Le reste du réseau, lui, répond.</p>
+    <div data-in class="introuvable-boutons">
+      <a class="bt" href="/" style="background: var(--peche); color: var(--encre)">Retour à l’accueil</a>
+      <a class="bt" href="/projets/" style="color: var(--blanc); box-shadow: inset 0 0 0 2px var(--blanc)">Voir les projets</a>
     </div>
   </section>
 </Layout>
+
+<style>
+  .introuvable { padding-top: clamp(48px, 6vw, 96px); padding-bottom: clamp(88px, 9vw, 144px) }
+  .erreur { margin: 0 0 20px; color: var(--peche); font-weight: 700; font-size: 20px }
+  .introuvable-h1 { font-size: clamp(56px, 10.4vw, 184px); text-wrap: balance }
+  .introuvable-texte { margin: 28px 0 32px; font-size: clamp(19px, 1.65vw, 26px); max-width: 30em; color: var(--gris) }
+  .introuvable-boutons { display: flex; flex-wrap: wrap; gap: 12px }
+</style>
+
+<script>
+  import { Site } from '../scripts/site.js';
+  new Site().start();
+</script>
